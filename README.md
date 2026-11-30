@@ -4,7 +4,7 @@ Corporate website for MITech built with **Nuxt 3**, **Tailwind CSS**, **GSAP**, 
 
 ## Requirements
 
-- Node.js (LTS recommended)
+- Node.js 22+ (pinned to `22` in `.nvmrc` for Netlify builds)
 - `npm` (lockfile: `package-lock.json`)
 
 ## Setup & Development
