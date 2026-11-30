@@ -1,75 +1,46 @@
-# Nuxt 3 Minimal Starter
+# MITech Website (`mitech-web-stie`)
 
-Look at the [Nuxt 3 documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Corporate website for MITech built with **Nuxt 3**, **Tailwind CSS**, **GSAP**, and **Prismic** (blog).
 
-## Setup
+## Requirements
 
-Make sure to install the dependencies:
+- Node.js 22+ (pinned to `22` in `.nvmrc` for Netlify builds)
+- `npm` (lockfile: `package-lock.json`)
+
+## Setup & Development
 
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
 npm run dev
-
-# pnpm
-pnpm run dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+The dev server starts at `http://localhost:3000`.
 
-Build the application for production:
+## Scripts
 
-```bash
-# npm
-npm run build
+- `npm run dev` — Start local development server
+- `npm run build` — Build application for production
+- `npm run generate` — Generate static site output
+- `npm run preview` — Preview production build locally
+- `npm run slicemachine` — Launch Prismic Slice Machine UI
 
-# pnpm
-pnpm run build
+## Project Structure
 
-# yarn
-yarn build
+- `pages/` — File-based routes (`/`, `/about`, `/prices`, `/contacts`, `/services/*`, `/blog/*`)
+- `components/` — Reusable UI components (`Header`, `Footer`, `ContactForm`, blog & pagination components)
+- `layouts/` — Page layouts (`default.vue`)
+- `assets/css/` — Tailwind entry (`tailwind.css`) and CSS-variable design tokens
+- `plugins/` — Client plugins (`gsap.client.ts`)
+- `server/middleware/` — Nitro server middleware (`redirect.js` for trailing-slash 301 redirects)
+- `customtypes/` — Prismic custom type schemas (`Post` for blog)
+- `public/` — Static files and images
 
-# bun
-bun run build
-```
+## Deployment & Hosting
 
-Locally preview production build:
+- **Hosting:** Netlify
+- **Account access:** Sign in to Netlify via GitHub account `mikhalovich`
 
-```bash
-# npm
-npm run preview
+## Documentation for AI Agents
 
-# pnpm
-pnpm run preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
-```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+- [AGENTS.md](./AGENTS.md) — Rules, tech stack, design system tokens, and verification commands
+- [docs/architecture.md](./docs/architecture.md) — Route map, component catalog, and external integrations
