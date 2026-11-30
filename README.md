@@ -35,6 +35,11 @@ The dev server starts at `http://localhost:3000`.
 - `customtypes/` — Prismic custom type schemas (`Post` for blog)
 - `public/` — Static files and images
 
+## Deployment & Hosting
+
+- **Hosting:** Netlify
+- **Account access:** Sign in to Netlify via GitHub account `mikhalovich`
+
 ## Documentation for AI Agents
 
 - [AGENTS.md](./AGENTS.md) — Rules, tech stack, design system tokens, and verification commands

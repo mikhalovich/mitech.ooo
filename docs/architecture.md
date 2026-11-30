@@ -41,6 +41,7 @@
 
 ## External Integrations (`nuxt.config.ts`)
 
+- **Hosting:** Netlify (login via GitHub account `mikhalovich`)
 - **Prismic:** endpoint `mitech1` (`@nuxtjs/prismic`)
 - **GTM:** `GTM-M62Z5K4M` (`@zadigetvoltaire/nuxt-gtm`)
 - **reCAPTCHA:** v2 & v3 site keys in `runtimeConfig.public.recaptcha`
