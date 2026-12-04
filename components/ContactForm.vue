@@ -43,9 +43,12 @@
             v-model="formData.phone"
             type="tel"
             name="phone"
+            autocomplete="tel"
+            inputmode="tel"
             placeholder="Номер телефона"
             aria-label="Номер телефона"
             :class="[inputClass, v$.phone.$error ? inputErrorClass : inputNormalClass]"
+            @input="onPhoneInput"
             @blur="v$.phone.$touch"
             @change="v$.phone.$touch"
           />
@@ -129,6 +132,7 @@ import {
   helpers
 } from '@vuelidate/validators';
 import { useChallengeV3 } from 'vue-recaptcha';
+import { handlePhoneInput, isValidPhone } from '~/utils/phone';
 
 defineProps({
   // уникальный префикс id, если на странице несколько форм
@@ -154,9 +158,10 @@ const formData = reactive({
 // передаётся в плагин vue-recaptcha/nuxt, токен получаем перед отправкой
 const { execute: executeRecaptcha } = useChallengeV3('contact_form_submit');
 
-// Необязательный телефон: если заполнен — проверяем формат
-const phoneFormat = (value) =>
-  !value || (/^[\d\s()+-]+$/.test(value) && value.replace(/\D/g, '').length >= 7);
+const onPhoneInput = (event) =>
+  handlePhoneInput(event, (value) => {
+    formData.phone = value;
+  });
 
 const rules = computed(() => {
   return {
@@ -168,7 +173,7 @@ const rules = computed(() => {
       email: helpers.withMessage('Неверный формат', email)
     },
     phone: {
-      format: helpers.withMessage('Неверный формат', phoneFormat)
+      format: helpers.withMessage('Неверный формат', isValidPhone)
     },
     checkbox: {
       required: helpers.withMessage(

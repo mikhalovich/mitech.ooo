@@ -99,8 +99,11 @@
                       v-model="formData[f.key]"
                       :type="f.type"
                       :name="f.key"
+                      :autocomplete="f.autocomplete"
+                      :inputmode="f.inputmode"
                       :placeholder="f.placeholder"
                       :class="inputClass"
+                      @input="f.key === 'phone' && onPhoneInput($event)"
                       @change="v$[f.key].$touch"
                     />
                   </span>
@@ -192,6 +195,7 @@ import {
   helpers
 } from '@vuelidate/validators';
 import { useChallengeV3 } from 'vue-recaptcha';
+import { handlePhoneInput, isValidPhone } from '~/utils/phone';
 
 useHead({
   title: 'Грузоперевозки по РФ, РБ и странам СНГ: рассчитать стоимость',
@@ -230,7 +234,9 @@ const fields = [
     key: 'phone',
     label: 'Телефон',
     placeholder: 'Введите телефон',
-    type: 'tel'
+    type: 'tel',
+    autocomplete: 'tel',
+    inputmode: 'tel'
   },
   { key: 'email', label: 'Email', placeholder: 'Введите почту', type: 'text' },
   {
@@ -258,15 +264,17 @@ const formData = reactive(initialData());
 // Невидимая reCAPTCHA v3, токен получаем перед отправкой (как в ContactForm.vue)
 const { execute: executeRecaptcha } = useChallengeV3('contacts_form_submit');
 
-const phoneFormat = (value) =>
-  !value || (/^[\d\s()+-]+$/.test(value) && value.replace(/\D/g, '').length >= 7);
+const onPhoneInput = (event) =>
+  handlePhoneInput(event, (value) => {
+    formData.phone = value;
+  });
 
 const rules = computed(() => ({
   name: {
     required: helpers.withMessage('Это поле обязательное', required)
   },
   phone: {
-    format: helpers.withMessage('Неверный формат', phoneFormat)
+    format: helpers.withMessage('Неверный формат', isValidPhone)
   },
   email: {
     required: helpers.withMessage('Это поле обязательное', required),

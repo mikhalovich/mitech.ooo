@@ -194,8 +194,11 @@
                       v-model="formData[f.key]"
                       :type="f.type"
                       :name="f.key"
+                      :autocomplete="f.autocomplete"
+                      :inputmode="f.inputmode"
                       :placeholder="f.placeholder"
                       :class="inputClass"
+                      @input="f.key === 'phone' && onPhoneInput($event)"
                       @change="v$[f.key].$touch"
                     />
                   </span>
@@ -274,10 +277,10 @@ import { useVuelidate } from '@vuelidate/core';
 import {
   required,
   email,
-  helpers,
-  numeric
+  helpers
 } from '@vuelidate/validators';
 import { useChallengeV3 } from 'vue-recaptcha';
+import { handlePhoneInput, isValidPhone } from '~/utils/phone';
 
 // Классы на токенах tailwind.config.js (макет design.fig: «Цены»)
 const cardClass =
@@ -312,7 +315,14 @@ const contactByOptions = [
 
 const contactFields = [
   { key: 'name', label: 'ФИО', placeholder: 'Введите ФИО', type: 'text' },
-  { key: 'phone', label: 'Телефон', placeholder: 'Введите телефон', type: 'tel' },
+  {
+    key: 'phone',
+    label: 'Телефон',
+    placeholder: 'Введите телефон',
+    type: 'tel',
+    autocomplete: 'tel',
+    inputmode: 'tel'
+  },
   { key: 'company', label: 'Компания', placeholder: 'Введите название компании', type: 'text' },
   { key: 'address', label: 'Адрес компании', placeholder: 'Введите адрес компании', type: 'text' },
   { key: 'email', label: 'Email', placeholder: 'Введите почту', type: 'text' }
@@ -353,6 +363,11 @@ const formData = reactive(initialData());
 // токен получаем перед отправкой, как в ContactForm.vue
 const { execute: executeRecaptcha } = useChallengeV3('prices_form_submit');
 
+const onPhoneInput = (event) =>
+  handlePhoneInput(event, (value) => {
+    formData.phone = value;
+  });
+
 const rules = computed(() => {
   return {
     company: {
@@ -370,7 +385,7 @@ const rules = computed(() => {
     },
     phone: {
       required: helpers.withMessage('Это поле обязательное', required),
-      numeric: helpers.withMessage('Допустимы только цифры', numeric)
+      format: helpers.withMessage('Неверный формат', isValidPhone)
     },
     cargo: {
       required: helpers.withMessage('Это поле обязательное', required)
