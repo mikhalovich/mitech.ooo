@@ -54,10 +54,10 @@
         </div>
       </div>
 
-      <div class="flex flex-col gap-5 desktop:flex-row desktop:gap-8">
+      <div class="flex flex-col gap-5 desktop:flex-row desktop:gap-4">
         <!-- Категории (по системным тегам Prismic) — только если теги есть -->
         <template v-if="hasTags">
-          <aside class="desktop:w-[260px] shrink-0">
+          <aside class="desktop:w-[200px] shrink-0">
             <div ref="dropdownRef" class="relative desktop:hidden">
               <button
                 ref="dropdownTriggerRef"
@@ -174,7 +174,7 @@
         <div class="flex-1 min-w-0">
           <div
             v-if="visiblePosts.length"
-            class="grid grid-cols-1 gap-5 tablet:grid-cols-2 tablet:gap-4 desktop:gap-x-8 desktop:gap-y-4"
+            class="grid grid-cols-1 gap-5 tablet:grid-cols-2 tablet:gap-4 desktop:grid-cols-3 desktop:gap-2"
           >
             <BlogPost
               v-for="post in visiblePosts"

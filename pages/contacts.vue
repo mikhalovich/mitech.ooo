@@ -93,12 +93,21 @@
                   :key="f.key"
                   class="flex flex-col gap-1"
                 >
-                  <span :class="labelClass">{{ f.label }}</span>
+                  <span :class="labelClass"
+                    >{{ f.label
+                    }}<span
+                      v-if="f.required"
+                      class="text-error ml-0.5"
+                      aria-hidden="true"
+                      >*</span
+                    ></span
+                  >
                   <span :class="[inputWrapClass, errorBorder(f.key)]">
                     <input
                       v-model="formData[f.key]"
                       :type="f.type"
                       :name="f.key"
+                      :aria-required="f.required || undefined"
                       :autocomplete="f.autocomplete"
                       :inputmode="f.inputmode"
                       :placeholder="f.placeholder"
@@ -118,7 +127,7 @@
                     v-model="formData.message"
                     name="message"
                     placeholder="Любые замечания/пожелания"
-                    class="w-full h-[8.5rem] tablet:h-40 resize-none p-4 rounded-input border bg-bg-subtle text-sm font-medium text-content-main outline-none transition-colors placeholder:text-content-light focus:border-primary"
+                    class="w-full h-[8.5rem] tablet:h-40 resize-none p-4 rounded-input border bg-bg-subtle text-base tablet:text-sm font-medium text-content-main outline-none transition-colors placeholder:text-content-light focus:border-primary"
                     :class="errorBorder('message')"
                     @change="v$.message.$touch"
                   ></textarea>
@@ -154,6 +163,7 @@
                   >
                     обработку персональных данных
                   </a>
+                  <span class="text-error ml-0.5" aria-hidden="true">*</span>
                 </span>
               </label>
               <p v-if="v$.checkbox.$error" :class="errorClass" class="mt-1">
@@ -225,11 +235,17 @@ const labelClass = 'text-base font-bold';
 const inputWrapClass =
   'flex items-center gap-2 h-11 px-4 rounded-input border bg-bg-subtle transition-colors focus-within:border-primary';
 const inputClass =
-  'w-full min-w-0 bg-transparent text-sm font-medium text-content-main outline-none placeholder:text-content-light';
+  'w-full min-w-0 bg-transparent text-base tablet:text-sm font-medium text-content-main outline-none placeholder:text-content-light';
 const errorClass = 'text-sm text-error';
 
 const fields = [
-  { key: 'name', label: 'ФИО', placeholder: 'Введите ФИО', type: 'text' },
+  {
+    key: 'name',
+    label: 'ФИО',
+    placeholder: 'Введите ФИО',
+    type: 'text',
+    required: true
+  },
   {
     key: 'phone',
     label: 'Телефон',
@@ -238,7 +254,13 @@ const fields = [
     autocomplete: 'tel',
     inputmode: 'tel'
   },
-  { key: 'email', label: 'Email', placeholder: 'Введите почту', type: 'text' },
+  {
+    key: 'email',
+    label: 'Email',
+    placeholder: 'Введите почту',
+    type: 'text',
+    required: true
+  },
   {
     key: 'city',
     label: 'Город',

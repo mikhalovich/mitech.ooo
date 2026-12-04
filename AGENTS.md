@@ -14,9 +14,7 @@ Project instructions and context for AI coding agents working in `mitech-web-sti
 
 ## Verification Commands
 
-Always run after code changes before finishing:
-
-- `npm run build` — verify production Nuxt build succeeds
+- **Do NOT run `npm run build` automatically after code changes** — the user typically has `npm run dev` running, and `nuxt build` overwrites `.nuxt/`, breaking the live dev server with 500 errors. Run `npm run build` only when explicitly requested by the user.
 - `npm run dev` — local dev server (`http://localhost:3000`)
 
 ## Strict Rules

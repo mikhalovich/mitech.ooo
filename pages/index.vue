@@ -1,5 +1,8 @@
 <template>
-  <main ref="rootRef" class="w-full overflow-x-clip font-primary text-content-main">
+  <main
+    ref="rootRef"
+    class="w-full overflow-x-clip font-primary text-content-main"
+  >
     <!-- Hero -->
     <section
       data-anim="hero"
@@ -9,12 +12,18 @@
         class="max-w-container-narrow mx-auto text-2xl tablet:text-[44px] desktop:text-[56px] leading-[1.1] font-bold mb-2 tablet:mb-5"
       >
         <span class="block overflow-hidden pb-1">
-          <span data-anim="hero-line" class="inline-block will-change-transform">
+          <span
+            data-anim="hero-line"
+            class="inline-block will-change-transform"
+          >
             Логистическая компания,
           </span>
         </span>
         <span class="block overflow-hidden pb-1">
-          <span data-anim="hero-line" class="inline-block will-change-transform">
+          <span
+            data-anim="hero-line"
+            class="inline-block will-change-transform"
+          >
             созданная для вас
           </span>
         </span>
@@ -36,7 +45,9 @@
           class="w-[300px] h-[180px] max-w-full tablet:w-[385px] tablet:h-[385px] desktop:w-[450px] desktop:h-[450px] tablet:shrink-0 mx-auto tablet:mx-0 rounded-card-xl object-cover will-change-transform"
         />
 
-        <div class="flex flex-col gap-3 tablet:gap-8 desktop:gap-12 w-full tablet:flex-1">
+        <div
+          class="flex flex-col gap-3 tablet:gap-8 desktop:gap-12 w-full tablet:flex-1"
+        >
           <div class="flex flex-col gap-2 tablet:gap-5">
             <div
               v-for="(stat, index) in stats"
@@ -122,7 +133,10 @@
       data-anim="services-section"
       class="max-w-container mx-auto px-5 tablet:px-8 desktop:px-4 py-5 tablet:py-10"
     >
-      <h2 data-anim="services-title" class="section-title will-change-transform">
+      <h2
+        data-anim="services-title"
+        class="section-title will-change-transform"
+      >
         MiTech –
         <span class="title-pill bg-surface-blue-alt text-accent-blue">
           <img
@@ -165,7 +179,9 @@
               >
                 {{ service.title }}
               </h3>
-              <p class="mb-5 text-sm leading-[1.4] font-normal text-content-main">
+              <p
+                class="mb-5 text-sm leading-[1.4] font-normal text-content-main"
+              >
                 {{ service.text }}
               </p>
               <span
@@ -198,9 +214,7 @@
           >
             Востребовано
           </span>
-          <h3
-            class="mt-3 mb-4 text-2xl font-bold leading-[1.3] text-black"
-          >
+          <h3 class="mt-3 mb-4 text-2xl font-bold leading-[1.3] text-black">
             {{ service.title }}
           </h3>
           <p class="mb-8 text-sm leading-[1.4] font-normal text-content-main">
@@ -486,7 +500,11 @@
             :space-between="20"
             :breakpoints="{ 1024: { slidesPerView: 2, spaceBetween: 24 } }"
           >
-            <SwiperSlide v-for="client in clients" :key="client.name" class="!h-auto">
+            <SwiperSlide
+              v-for="client in clients"
+              :key="client.name"
+              class="!h-auto"
+            >
               <div
                 class="relative h-full rounded-card-xl bg-bg-main shadow-[0_4px_20px_rgba(0,0,0,0.1)] px-12 py-5 tablet:px-20 tablet:py-10 laptop:px-14 desktop:py-[52px] text-center"
               >
@@ -514,7 +532,9 @@
                 >
                   {{ client.website }}
                 </a>
-                <p class="text-sm tablet:text-base leading-snug tablet:leading-[26px] font-normal">
+                <p
+                  class="text-sm tablet:text-base leading-snug tablet:leading-[26px] font-normal"
+                >
                   {{ client.contacts }}
                 </p>
               </div>
@@ -719,7 +739,7 @@ const faq = [
   {
     question: "Какие расценки у ваших услуг?",
     answer:
-      "Стоимость рассчитывается индивидуально. Актуальные цены смотрите на странице «Цены».",
+      "Стоимость рассчитывается индивидуально. Актуальные цены смотрите на странице «Запрос стоимости».",
   },
   {
     question: "Почему нужно обращаться именно в MiTech?",
@@ -776,7 +796,7 @@ onMounted(() => {
                 duration: 0.85,
                 ease: "power2.out",
               },
-              "-=0.65"
+              "-=0.65",
             )
             .from(
               '[data-anim="hero-media"]',
@@ -785,7 +805,7 @@ onMounted(() => {
                 opacity: 0,
                 duration: 0.95,
               },
-              "-=0.6"
+              "-=0.6",
             )
             .from(
               '[data-anim="hero-stat"]',
@@ -796,7 +816,7 @@ onMounted(() => {
                 stagger: 0.1,
                 ease: "power2.out",
               },
-              "-=0.75"
+              "-=0.75",
             )
             .from(
               '[data-anim="hero-cta"]',
@@ -806,7 +826,7 @@ onMounted(() => {
                 duration: 0.7,
                 ease: "power2.out",
               },
-              "-=0.5"
+              "-=0.5",
             );
         } else {
           heroTl
@@ -826,7 +846,7 @@ onMounted(() => {
                 stagger: 0.08,
                 ease: "power2.out",
               },
-              "-=0.45"
+              "-=0.45",
             );
         }
 
@@ -854,7 +874,7 @@ onMounted(() => {
                 duration: 0.95,
                 ease: "power2.out",
               },
-              "-=0.6"
+              "-=0.6",
             );
 
           // Subtle scale-up emphasis on scroll exit (Figma: 1.2x title, 1.13x card)
@@ -874,7 +894,7 @@ onMounted(() => {
                 y: -24,
                 ease: "none",
               },
-              0
+              0,
             )
             .to(
               '[data-anim="intl-card"]',
@@ -883,7 +903,7 @@ onMounted(() => {
                 y: -16,
                 ease: "none",
               },
-              0
+              0,
             );
         } else {
           $gsap.from('[data-anim="intl-title"], [data-anim="intl-card"]', {
@@ -1007,7 +1027,7 @@ onMounted(() => {
                     duration: 0.8,
                     ease: "power2.inOut",
                   },
-                  stepLabel
+                  stepLabel,
                 )
                 .fromTo(
                   slide,
@@ -1018,14 +1038,14 @@ onMounted(() => {
                     duration: 0.8,
                     ease: "power2.inOut",
                   },
-                  stepLabel
+                  stepLabel,
                 );
 
               if (img) {
                 teamTl.to(
                   img,
                   { scale: 1, duration: 1.1, ease: "power1.out" },
-                  stepLabel
+                  stepLabel,
                 );
               }
               if (text) {
@@ -1033,7 +1053,7 @@ onMounted(() => {
                   text,
                   { y: 28, opacity: 0 },
                   { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" },
-                  `${stepLabel}+=0.15`
+                  `${stepLabel}+=0.15`,
                 );
               }
               if (num) {
@@ -1041,7 +1061,7 @@ onMounted(() => {
                   num,
                   { y: 36, opacity: 0 },
                   { y: 0, opacity: 1, duration: 0.7, ease: "power2.out" },
-                  `${stepLabel}+=0.15`
+                  `${stepLabel}+=0.15`,
                 );
               }
 
@@ -1206,7 +1226,7 @@ onMounted(() => {
             once: true,
           },
         });
-      }
+      },
     );
   }, rootRef.value);
 

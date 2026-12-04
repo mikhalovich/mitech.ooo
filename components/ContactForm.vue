@@ -23,16 +23,24 @@
 
       <form class="w-full desktop:w-[556px] desktop:shrink-0 flex flex-col gap-3 desktop:gap-4" novalidate @submit.prevent="handleSubmit">
         <div>
-          <input
-            v-model="formData.name"
-            type="text"
-            name="name"
-            placeholder="Имя"
-            aria-label="Имя"
-            :class="[inputClass, v$.name.$error ? inputErrorClass : inputNormalClass]"
-            @blur="v$.name.$touch"
-            @change="v$.name.$touch"
-          />
+          <div class="relative">
+            <input
+              v-model="formData.name"
+              type="text"
+              name="name"
+              aria-required="true"
+              placeholder="Имя"
+              aria-label="Имя"
+              :class="[inputClass, 'pr-8 desktop:pr-10', v$.name.$error ? inputErrorClass : inputNormalClass]"
+              @blur="v$.name.$touch"
+              @change="v$.name.$touch"
+            />
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute right-3 desktop:right-4 top-1/2 -translate-y-1/2 text-error font-bold"
+              >*</span
+            >
+          </div>
           <p v-if="v$.name.$error" class="mt-0.5 text-xs desktop:text-sm text-error">
             {{ v$.name.$errors[0]?.$message }}
           </p>
@@ -58,16 +66,24 @@
         </div>
 
         <div>
-          <input
-            v-model="formData.email"
-            type="text"
-            name="email"
-            placeholder="E-mail"
-            aria-label="E-mail"
-            :class="[inputClass, v$.email.$error ? inputErrorClass : inputNormalClass]"
-            @blur="v$.email.$touch"
-            @change="v$.email.$touch"
-          />
+          <div class="relative">
+            <input
+              v-model="formData.email"
+              type="text"
+              name="email"
+              aria-required="true"
+              placeholder="E-mail"
+              aria-label="E-mail"
+              :class="[inputClass, 'pr-8 desktop:pr-10', v$.email.$error ? inputErrorClass : inputNormalClass]"
+              @blur="v$.email.$touch"
+              @change="v$.email.$touch"
+            />
+            <span
+              aria-hidden="true"
+              class="pointer-events-none absolute right-3 desktop:right-4 top-1/2 -translate-y-1/2 text-error font-bold"
+              >*</span
+            >
+          </div>
           <p v-if="v$.email.$error" class="mt-0.5 text-xs desktop:text-sm text-error">
             {{ v$.email.$errors[0]?.$message }}
           </p>
@@ -96,6 +112,7 @@
               >
                 обработку персональных данных
               </a>
+              <span class="text-error ml-0.5" aria-hidden="true">*</span>
             </span>
           </label>
           <p v-if="v$.checkbox.$error" class="mt-0.5 text-xs desktop:text-sm text-error">
@@ -140,7 +157,7 @@ defineProps({
 });
 
 const inputClass =
-  'w-full h-11 px-4 border bg-transparent font-normal text-sm outline-none transition-colors rounded placeholder:text-content-light desktop:h-[57px] desktop:px-6 desktop:text-lg desktop:rounded-input desktop:placeholder:text-black';
+  'w-full h-11 px-4 border bg-transparent font-normal text-base tablet:text-sm outline-none transition-colors rounded placeholder:text-content-light desktop:h-[57px] desktop:px-6 desktop:text-lg desktop:rounded-input desktop:placeholder:text-black';
 const inputNormalClass =
   'border-black hover:border-primary/60 focus:border-primary text-black';
 const inputErrorClass = 'border-error text-error-dark';

@@ -19,12 +19,12 @@
         >{{ formattedDate }}</span>
       </div>
       <p
-        class="text-base font-bold leading-[1.3] text-content-blog desktop:text-2xl desktop:leading-[1.3]"
+        class="text-base font-bold leading-[1.3] text-content-blog"
       >
         {{ title }}
       </p>
       <prismic-rich-text
-        class="text-sm leading-[1.4] text-content-muted desktop:text-lg desktop:leading-[1.4] desktop:tracking-[0.01em] description"
+        class="text-sm leading-[1.4] text-content-muted desktop:tracking-[0.01em] description"
         :field="content"
       />
     </div>
