@@ -217,9 +217,13 @@ const PAGE_SIZE = 6;
 
 const { client } = usePrismic();
 
-const posts = ref([]);
-const isPost = ref(false);
-const isLoading = ref(true);
+const { data, pending } = await useAsyncData("blog-posts", () =>
+  client.getAllByType("post"),
+);
+
+const posts = computed(() => data.value || []);
+const isPost = computed(() => posts.value.length > 0);
+const isLoading = computed(() => pending.value && !data.value);
 const activeTag = ref("");
 const visibleCount = ref(PAGE_SIZE);
 const isDropdownOpen = ref(false);
@@ -280,14 +284,6 @@ const totalLabel = computed(() => {
         ? "публикации"
         : "публикаций";
   return `${n} ${word}`;
-});
-
-onBeforeMount(async () => {
-  const data = await client.getAllByType("post");
-
-  posts.value = data;
-  isPost.value = posts.value.length > 0;
-  isLoading.value = false;
 });
 
 watch(activeTag, () => {

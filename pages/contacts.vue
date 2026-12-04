@@ -156,8 +156,9 @@
                 <span>
                   Я согласен на
                   <a
-                    href="./lorem.pdf"
+                    href="/privacy-policy.pdf"
                     target="_blank"
+                    rel="noopener"
                     class="underline"
                     @click.stop
                   >

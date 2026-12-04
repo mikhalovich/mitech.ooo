@@ -41,3 +41,4 @@ Project instructions and context for AI coding agents working in `mitech-web-sti
 
 - See `docs/architecture.md` for the full route map, component catalog, and asset layout.
 - If working from a `.fig` export, use the project skill `.agents/skills/figma-to-ui/SKILL.md`.
+- For SEO audits, copywriting, and meta tag updates, follow `.agents/rules/seo-copywriting.md`.

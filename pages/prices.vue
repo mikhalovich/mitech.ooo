@@ -1,30 +1,37 @@
 <template>
   <div class="w-full font-primary text-content-main">
     <form
-      class="max-w-container w-full mx-auto px-5 py-5 laptop:px-4 laptop:py-10 mb-24 flex flex-col gap-5 laptop:gap-8"
+      class="max-w-container w-full mx-auto px-5 py-5 laptop:px-4 laptop:py-10 flex flex-col gap-5 laptop:gap-8"
       novalidate
       @submit.prevent="submitForm"
     >
       <!-- Заголовок -->
-      <h1
-        class="flex flex-col items-center text-xl laptop:text-[2.5rem] laptop:leading-[1.1] font-bold text-center"
-      >
-        <span class="sr-only">Запрос стоимости</span>
-        <span class="flex items-center justify-center gap-1 laptop:gap-2">
-          <span>MiTech –</span>
-          <span
-            class="inline-flex items-center gap-1 laptop:gap-2 rounded-full bg-surface-cream text-amber laptop:text-primary font-semibold pl-2 pr-3 py-1 laptop:px-4 laptop:py-2"
-          >
-            <img
-              src="../assets/svg/prices-page/highlight.svg"
-              alt=""
-              class="h-7 w-7 laptop:h-[52px] laptop:w-[52px]"
-            />
-            легкий
+      <div class="flex flex-col items-center gap-3">
+        <h1
+          class="flex flex-col items-center text-xl laptop:text-[2.5rem] laptop:leading-[1.1] font-bold text-center"
+        >
+          <span class="sr-only">Расчет стоимости грузоперевозки — </span>
+          <span class="flex items-center justify-center gap-1 laptop:gap-2">
+            <span>MiTech –</span>
+            <span
+              class="inline-flex items-center gap-1 laptop:gap-2 rounded-full bg-surface-cream text-amber laptop:text-primary font-semibold pl-2 pr-3 py-1 laptop:px-4 laptop:py-2"
+            >
+              <img
+                src="../assets/svg/prices-page/highlight.svg"
+                alt=""
+                class="h-7 w-7 laptop:h-[52px] laptop:w-[52px]"
+              />
+              легкий
+            </span>
           </span>
-        </span>
-        <span class="-mt-1">расчет</span>
-      </h1>
+          <span class="-mt-1">расчет</span>
+        </h1>
+        <p class="max-w-container-narrow text-center text-base laptop:text-xl text-content-muted">
+          Цены на перевозку быстро меняются, поэтому мы не публикуем прайс.
+          Заполните форму — менеджер перезвонит с расчетом в течение часа в
+          рабочее время: пн–пт, 08:00–20:00.
+        </p>
+      </div>
 
       <div
         class="grid grid-cols-1 laptop:grid-cols-2 gap-5 laptop:gap-8 items-start"
@@ -322,8 +329,9 @@
                 <span>
                   Я согласен на
                   <a
-                    href="./lorem.pdf"
+                    href="/privacy-policy.pdf"
                     target="_blank"
+                    rel="noopener"
                     class="underline"
                     @click.stop
                   >
@@ -356,6 +364,52 @@
       </div>
     </form>
 
+    <!-- Информация о расчёте, сроках и оплате -->
+    <section
+      class="max-w-container w-full mx-auto px-5 pb-16 laptop:px-4 laptop:pb-24"
+    >
+      <div
+        class="rounded-card bg-surface-cream/50 px-5 py-6 tablet:px-10 tablet:py-8 desktop:px-[52px] desktop:py-10 text-sm leading-[1.4] flex flex-col gap-6"
+      >
+        <div class="flex flex-col gap-3">
+          <h2
+            class="text-base tablet:text-lg desktop:text-xl leading-[1.3] tracking-[0.01em] font-bold"
+          >
+            От чего зависит стоимость перевозки
+          </h2>
+          <p>
+            Итоговая ставка рассчитывается индивидуально по каждой заявке и
+            зависит от маршрута, веса и объема груза, необходимого
+            температурного режима, срочности подачи транспорта и дополнительных
+            услуг — например, охраны груза силами Департамента охраны МВД РБ.
+            Таможенное оформление через партнеров уже включено в стоимость.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h2
+            class="text-base tablet:text-lg desktop:text-xl leading-[1.3] tracking-[0.01em] font-bold"
+          >
+            Сроки доставки
+          </h2>
+          <DeliveryTimes />
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <h2
+            class="text-base tablet:text-lg desktop:text-xl leading-[1.3] tracking-[0.01em] font-bold"
+          >
+            Условия оплаты
+          </h2>
+          <p>
+            Предлагаем гибкие условия оплаты: работаем в удобной для вас валюте,
+            без НДС, по предоплате или с отсрочкой платежа. Все условия
+            фиксируются в договоре до начала перевозки.
+          </p>
+        </div>
+      </div>
+    </section>
+
     <Transition name="fade">
       <Alert v-if="isAlertShowed" />
     </Transition>
@@ -385,8 +439,8 @@ const inputClass =
 const errorClass = "text-sm text-error";
 
 const serviceOptions = [
-  { key: "temperature", label: "Температура" },
-  { key: "convoy", label: "Конвой" },
+  { key: "temperature", label: "Температурный режим" },
+  { key: "convoy", label: "Охрана груза (МВД РБ)" },
   { key: "insurance", label: "Страхование" },
   { key: "consolidatedCargo", label: "Сборный груз" },
   { key: "adr", label: "АДР" },
@@ -569,16 +623,12 @@ async function submitForm() {
 }
 
 useHead({
-  title: "Цены на грузоперевозки – расчет стоимости | MiTech",
+  title: "Расчет стоимости грузоперевозки Беларусь — Россия | MiTech",
   meta: [
     {
       name: "description",
       content:
-        "Рассчитайте стоимость международной грузоперевозки онлайн: укажите направление, параметры груза и контактные данные – менеджер MiTech свяжется с вами.",
-    },
-    {
-      name: "keywords",
-      content: "цены, расчет стоимости перевозки, грузоперевозки",
+        "Рассчитайте стоимость грузоперевозки Беларусь — Россия: укажите маршрут, вес и объем груза, температурный режим. Менеджер MiTech подготовит предложение.",
     },
   ],
 });

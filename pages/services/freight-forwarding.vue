@@ -13,7 +13,7 @@
             />
             <img
               src="/images/services/freight-forwarding-hero-mobile.jpg"
-              alt=""
+              alt="Грузовой автомобиль и логистика"
               class="absolute inset-0 h-full w-full bg-content-main object-cover object-center"
             />
           </picture>
@@ -60,24 +60,31 @@
                 <h1
                   class="text-xl leading-[1.1] tablet:text-[32px] tablet:leading-[1.1] desktop:text-[40px] desktop:leading-[1.17] font-bold"
                 >
-                  Экспедирование грузов
+                  Экспедирование грузов Беларусь — Россия
                 </h1>
                 <p
                   class="text-sm leading-[1.4] tracking-[0.01em] tablet:text-base tablet:leading-[1.4] desktop:text-lg desktop:leading-[1.4] desktop:tracking-normal font-normal text-bg-main/85"
                 >
-                  Услуга по экспедированию грузов включает в себя организацию
-                  транспортировки груза, таможенное оформление и страхование
-                  груза.
+                  Берем на себя подбор транспорта, маршрут, документы и
+                  таможенное оформление — вы получаете груз без лишних хлопот.
                 </p>
               </div>
             </div>
 
-            <a
-              href="#contact-form"
-              class="inline-flex items-center justify-center rounded-input bg-primary hover:bg-primary-hover px-6 py-3 text-base leading-snug font-bold text-content-main transition-colors"
-            >
-              Заказать расчет
-            </a>
+            <div class="flex flex-wrap items-center gap-4">
+              <NuxtLink
+                to="/prices"
+                class="inline-flex items-center justify-center rounded-input bg-primary hover:bg-primary-hover px-6 py-3 text-base leading-snug font-bold text-content-main transition-colors"
+              >
+                Рассчитать стоимость
+              </NuxtLink>
+              <a
+                href="#contact-form"
+                class="inline-flex items-center justify-center rounded-input border border-bg-main/60 px-6 py-3 text-base leading-snug font-bold text-bg-main transition-colors hover:bg-bg-main/10"
+              >
+                Оставить заявку
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -94,28 +101,28 @@
               <h2
                 class="text-base tablet:text-lg desktop:text-xl leading-[1.3] tracking-[0.01em] font-bold"
               >
-                Что входит в услугу экспедирования?
+                Что входит в экспедирование
               </h2>
               <ul class="list-disc ms-5">
                 <li>
-                  Полное сопровождение: от момента отправки до получения груза
-                  клиентом.
+                  Подбор перевозчика: собственные рефрижераторы или машины из
+                  сети более чем 20 компаний-партнеров.
                 </li>
                 <li>
-                  Документальное оформление: таможенные документы, транспортные
-                  накладные и прочие обязательные бумаги.
+                  Маршрут с учетом сроков, типа груза и бюджета.
                 </li>
                 <li>
-                  Оптимизация маршрута: разработка наиболее эффективного маршрута
-                  с учетом сроков, типа груза и бюджета.
+                  Документы: CMR-накладная и сопроводительные документы.
                 </li>
                 <li>
-                  Выбор транспорта: автоперевозки, авиа, морской или
-                  железнодорожный транспорт — мы найдем лучший вариант.
+                  Таможенное оформление через партнеров — включено в стоимость.
                 </li>
                 <li>
-                  Защита груза: страхование и меры по минимизации рисков на всех
-                  этапах доставки.
+                  Охрана груза силами Департамента охраны МВД Республики
+                  Беларусь — по запросу.
+                </li>
+                <li>
+                  Контроль доставки от загрузки до выгрузки у получателя.
                 </li>
               </ul>
             </div>
@@ -124,7 +131,7 @@
               <h2
                 class="text-base tablet:text-lg desktop:text-xl leading-[1.3] tracking-[0.01em] font-bold"
               >
-                Почему это удобно?
+                Зачем бизнесу экспедитор
               </h2>
               <div class="flex flex-col">
                 <p>
@@ -135,13 +142,39 @@
                 </p>
                 <ul class="list-disc ms-5">
                   <li>Уменьшить расходы на логистику.</li>
-                  <li>Избежать задержек и ошибок в оформлении документов.</li>
-                  <li>Гарантировать сохранность груза.</li>
+                  <li>Избежать задержек и ошибок в документах.</li>
+                  <li>Сосредоточиться на основном бизнесе.</li>
                 </ul>
               </div>
               <p>
-                Вы можете быть уверены, что ваш груз будет доставлен вовремя,
-                безопасно и без лишних сложностей.
+                Ответственность перевозчика застрахована по CMR.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-5">
+              <h2
+                class="text-base tablet:text-lg desktop:text-xl leading-[1.3] tracking-[0.01em] font-bold"
+              >
+                Направления
+              </h2>
+              <p>
+                Основное направление — Беларусь ↔ Россия: Москва и МО,
+                Санкт-Петербург, Воронеж. Экспедирование по другим направлениям
+                СНГ обсуждаем индивидуально.
+              </p>
+            </div>
+
+            <div class="flex flex-col gap-5">
+              <h2
+                class="text-base tablet:text-lg desktop:text-xl leading-[1.3] tracking-[0.01em] font-bold"
+              >
+                Условия оплаты
+              </h2>
+              <p>
+                Любая валюта, без НДС, предоплата или отсрочка.
+                <NuxtLink to="/prices" class="underline font-bold">
+                  Рассчитать стоимость
+                </NuxtLink>
               </p>
             </div>
           </div>
@@ -161,17 +194,12 @@
 
 <script setup>
 useHead({
-  title: "Перевозка и экспедирование грузов от компании MiTech",
+  title: "Экспедирование грузов Беларусь — Россия | MiTech, Гродно",
   meta: [
     {
       name: "description",
       content:
-        "Экспедирование грузов по Беларуси, России и странам СНГ. Оформление документов. Оптимальный маршрут. Полный спектр услуг по доставке груза",
-    },
-    {
-      name: "keywords",
-      content:
-        "Экспедиторские услуги для грузоперевозок между Россией и Беларусью",
+        "Экспедирование грузов между Беларусью и Россией: подбор транспорта, маршрут, документы и таможенное оформление через партнеров. Запросите расчет у MiTech.",
     },
   ],
 });

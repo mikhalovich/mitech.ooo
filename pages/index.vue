@@ -16,7 +16,7 @@
             data-anim="hero-line"
             class="inline-block will-change-transform"
           >
-            Логистическая компания,
+            Грузоперевозки
           </span>
         </span>
         <span class="block overflow-hidden pb-1">
@@ -24,7 +24,7 @@
             data-anim="hero-line"
             class="inline-block will-change-transform"
           >
-            созданная для вас
+            Беларусь — Россия
           </span>
         </span>
       </h1>
@@ -32,7 +32,7 @@
         data-anim="hero-sub"
         class="text-base tablet:text-xl desktop:text-2xl leading-[1.3] tablet:leading-[1.1] font-normal text-black mb-4 tablet:mb-8 will-change-transform"
       >
-        Доставим ваш груз быстро, безопасно и экономично
+        Рефрижераторные перевозки молочной и замороженной продукции с 2012 года
       </p>
 
       <div
@@ -41,7 +41,7 @@
         <img
           data-anim="hero-media"
           :src="heroDriver"
-          alt="Водитель грузового автомобиля"
+          alt="Водитель у грузового автомобиля перед рейсом"
           class="w-[300px] h-[180px] max-w-full tablet:w-[385px] tablet:h-[385px] desktop:w-[450px] desktop:h-[450px] tablet:shrink-0 mx-auto tablet:mx-0 rounded-card-xl object-cover will-change-transform"
         />
 
@@ -84,10 +84,10 @@
 
           <NuxtLink
             data-anim="hero-cta"
-            to="/contacts"
+            to="/prices"
             class="self-center tablet:self-start inline-flex items-center gap-2 rounded-full bg-surface-green px-6 py-3 text-sm tablet:text-base leading-none font-medium text-accent-green transition-colors hover:bg-accent-green hover:text-bg-main will-change-transform"
           >
-            Заказать обратную связь
+            Рассчитать стоимость
             <img :src="arrowGreen" alt="" class="w-4 h-4" />
           </NuxtLink>
         </div>
@@ -117,13 +117,15 @@
         class="max-w-container-narrow mx-auto rounded-card-lg bg-bg-main shadow-[0_4px_10px_rgba(32,33,36,0.1)] px-6 py-4 tablet:px-16 tablet:py-8 desktop:py-12 text-center text-sm tablet:text-base desktop:text-lg leading-[1.4] font-normal text-black will-change-transform"
       >
         <p class="mb-4 tablet:mb-5">
-          Логистические услуги позволяют сократить время доставки грузов и
-          минимизировать риски потерь и повреждений.
+          Перевозим грузы между Беларусью и Россией в обе стороны: из Гродно,
+          Слуцка, Дятлово, Щучина и Солигорска в Москву и Московскую область,
+          Санкт-Петербург и Воронеж. Основная специализация — охлаждённая и
+          замороженная молочная продукция.
         </p>
         <p>
-          Благодаря использованию современных технологий и инновационному
-          подходу, компания MiTech может обеспечить высокий уровень сервиса и
-          удовлетворить потребности самых требовательных клиентов.
+          Работаем на собственных 20-тонных рефрижераторах и через сеть из
+          более чем 20 компаний-перевозчиков. Срок доставки до Москвы и
+          Санкт-Петербурга — 1,5–2 суток, до Воронежа — 3 суток.
         </p>
       </div>
     </section>
@@ -137,17 +139,17 @@
         data-anim="services-title"
         class="section-title will-change-transform"
       >
-        MiTech –
+        Услуги
         <span class="title-pill bg-surface-blue-alt text-accent-blue">
           <img
             :src="iconPuzzle"
             alt=""
             class="w-7 h-7 tablet:w-10 tablet:h-10 desktop:w-[52px] desktop:h-[52px]"
           />
-          разнообразие
+          MiTech
         </span>
         <br />
-        услуг
+        для бизнеса
       </h2>
 
       <!-- Мобилка и планшет: слайдер -->
@@ -172,13 +174,13 @@
                 class="text-sm leading-none font-medium uppercase"
                 :class="service.accentClass"
               >
-                Востребовано
+                {{ service.badge }}
               </span>
-              <h3
+              <p
                 class="mt-2 mb-3 tablet:mt-3 tablet:mb-4 text-base tablet:text-xl leading-[1.3] font-bold text-content-main"
               >
                 {{ service.title }}
-              </h3>
+              </p>
               <p
                 class="mb-5 text-sm leading-[1.4] font-normal text-content-main"
               >
@@ -212,7 +214,7 @@
             class="text-sm leading-none font-medium uppercase"
             :class="service.accentClass"
           >
-            Востребовано
+            {{ service.badge }}
           </span>
           <h3 class="mt-3 mb-4 text-2xl font-bold leading-[1.3] text-black">
             {{ service.title }}
@@ -237,17 +239,17 @@
     >
       <div data-anim="team-pin">
         <h2 data-anim="team-title" class="section-title will-change-transform">
-          MiTech –
+          Почему
           <span class="title-pill bg-surface-green/60 text-accent-green">
             <img
               :src="iconHandshake"
               alt=""
               class="w-7 h-7 tablet:w-10 tablet:h-10 desktop:w-[52px] desktop:h-[52px]"
             />
-            надежная
+            выбирают
           </span>
           <br />
-          команда
+          MiTech
         </h2>
 
         <div
@@ -294,17 +296,17 @@
       class="max-w-container mx-auto px-5 tablet:px-8 desktop:px-4 py-5 tablet:py-10"
     >
       <h2 data-anim="safety-title" class="section-title will-change-transform">
-        MiTech –
+        Какие
         <span class="title-pill bg-surface-cream text-amber">
           <img
             :src="iconShield"
             alt=""
             class="w-7 h-7 tablet:w-10 tablet:h-10 desktop:w-[52px] desktop:h-[52px]"
           />
-          гарантия
+          грузы
         </span>
         <br />
-        безопасности
+        мы перевозим
       </h2>
 
       <!-- Мобилка и планшет: слайдер -->
@@ -434,17 +436,17 @@
         data-anim="clients-title"
         class="section-title mb-9 tablet:mb-8 will-change-transform"
       >
-        MiTech –
+        Нам
         <span class="title-pill bg-surface-blue-alt text-accent-blue">
           <img
             :src="iconSmile"
             alt=""
             class="w-7 h-7 tablet:w-10 tablet:h-10 desktop:w-[52px] desktop:h-[52px]"
           />
-          довольные
+          доверяют
         </span>
         <br />
-        клиенты
+        производители
       </h2>
 
       <div class="relative max-w-container-narrow mx-auto pb-4">
@@ -510,7 +512,7 @@
               >
                 <img
                   :src="clientImg(client.img)"
-                  :alt="client.name"
+                  :alt="`Логотип ${client.name}`"
                   class="absolute -top-6 right-5 tablet:-top-10 tablet:right-12 desktop:-top-12 desktop:right-8 h-[52px] w-[52px] tablet:h-20 tablet:w-20 desktop:h-[100px] desktop:w-[100px] rounded-xl tablet:rounded-card-lg bg-bg-main object-contain p-2 tablet:p-3 desktop:p-4 shadow-[0_4px_13px_rgba(0,0,0,0.25)]"
                 />
                 <h3
@@ -527,16 +529,11 @@
                   v-if="client.website"
                   :href="`https://${client.website}`"
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener nofollow"
                   class="block mb-1 tablet:mb-2 text-base tablet:text-xl leading-[26px] font-bold"
                 >
                   {{ client.website }}
                 </a>
-                <p
-                  class="text-sm tablet:text-base leading-snug tablet:leading-[26px] font-normal"
-                >
-                  {{ client.contacts }}
-                </p>
               </div>
             </SwiperSlide>
           </Swiper>
@@ -578,7 +575,9 @@
               class="mt-2 tablet:mt-3 text-sm tablet:text-base leading-[1.4] font-normal text-content-muted"
             >
               {{ item.answer }}
-              <NuxtLink to="/contacts" class="underline">Контакты</NuxtLink>
+              <NuxtLink :to="item.link.to" class="underline">{{
+                item.link.label
+              }}</NuxtLink>
             </p>
           </details>
         </div>
@@ -614,17 +613,12 @@ import illustrationDelivery from "~/assets/svg/index-page/Group.svg";
 import illustrationMilk from "~/assets/svg/index-page/Group (1).svg";
 
 useHead({
-  title: "Организация грузоперевозок логистической компанией MiTech",
+  title: "Грузоперевозки Беларусь — Россия рефрижератором | MiTech",
   meta: [
     {
       name: "description",
       content:
-        "Предоставляем грузоперевозки по России, Беларуси и странам СНГ. Работаем с негабаритными, опасными, сборными грузами и посылками, требующими особый температурный режим. Организуем автомобильную грузовую доставку «под ключ». Свой автопарк автомобилей",
-    },
-    {
-      name: "keywords",
-      content:
-        "транспортные услуги, организация грузоперевозок, оказание транспортных услуг, услуги грузоперевозок, транспортные перевозки услуги, услуги международные грузоперевозки, международные транспортные услуги",
+        "Грузоперевозки между Беларусью и Россией рефрижераторами 20 т: молочная, охлажденная и замороженная продукция. Доставка в Москву за 1,5–2 суток. Расчет онлайн.",
     },
   ],
 });
@@ -634,38 +628,38 @@ const clientImg = (img) => `/${img.replace(/^\.\//, "")}`;
 
 const stats = [
   {
-    title: "Нам 13 лет",
-    text: "Чтобы персонализировать веб-браузер, используйте темы, ночной режим и другие параметры.",
+    title: "С 2012 года на рынке",
+    text: "Транспортно-экспедиционная компания из Гродно",
   },
-  { title: "150+ маршрутов" },
-  { title: "5 тонн доставленных грузов ежемесячно" },
+  { title: "≈ 40 рейсов в месяц" },
+  { title: "≈ 500 тонн грузов ежемесячно" },
 ];
-
-const serviceText =
-  "Мы специализируемся на организации автогрузоперевозок по странам СНГ. Наш опыт и обширная сеть партнеров позволяют нам осуществлять транспортировки различных видов грузов – от малогабаритных до крупногабаритных. Независимо от вашего бизнеса, мы найдем оптимальное для вас решение.";
 
 const services = [
   {
     to: "/services/transportation",
-    title: "Международные грузоперевозки",
-    text: serviceText,
-    link: "Подробнее о грузоперевозках",
+    badge: "Востребовано",
+    title: "Рефрижераторные перевозки",
+    text: "Молочная, охлажденная и замороженная продукция между Беларусью и Россией. Собственные 20-тонные рефрижераторы и более 20 компаний-партнеров.",
+    link: "Подробнее о перевозках",
     cardClass: "bg-surface-blue-alt",
     accentClass: "text-accent-blue",
   },
   {
     to: "/services/freight-forwarding",
+    badge: "Востребовано",
     title: "Экспедирование грузов",
-    text: serviceText,
+    text: "Подберем транспорт и маршрут, оформим CMR и сопроводительные документы, организуем таможенное оформление через партнеров — оно включено в стоимость.",
     link: "Подробнее об экспедировании",
     cardClass: "bg-surface-cream",
     accentClass: "text-amber",
   },
   {
-    to: "/services/software-development",
-    title: "Разработка ПО для управления автопарком из электромобилей",
-    text: "Мы разрабатываем программные комплексы для ведения автоматизации учета электромобилей в автопарках юридических лиц.",
-    link: "Подробнее о разработке ПО",
+    to: "/prices",
+    badge: "Онлайн",
+    title: "Расчет стоимости",
+    text: "Укажите маршрут, вес и объем груза — менеджер перезвонит с расчетом в течение часа (пн–пт, 08:00–20:00).",
+    link: "Рассчитать стоимость",
     cardClass: "bg-surface-green",
     accentClass: "text-accent-green",
   },
@@ -675,75 +669,98 @@ const teamSlides = [
   {
     number: "1",
     img: teamParking,
-    alt: "Парковка с грузовыми автомобилями MiTech",
-    text: 'Транспортно-экспедиторская компания "MiTech" – ваш надежный партнер в сфере международных грузоперевозок и экспедирования грузов, на протяжении 13 лет.',
+    alt: "Грузовые автомобили на стоянке",
+    text: "С 2012 года MiTech перевозит грузы между Беларусью и Россией. Лицензия на международные перевозки, ответственность перевозчика застрахована по CMR.",
   },
   {
     number: "2",
     img: teamSlide2,
-    alt: "Международные автомобильные маршруты MiTech",
-    text: "Обеспечиваем комплексное обслуживание грузовых автоперевозок, прозрачную систему управления и эффективные решения для вашего бизнеса",
+    alt: "Грузовик на трассе",
+    text: "Собственный парк — 6 рефрижераторов по 20 тонн. Когда нужно больше машин, подключаем сеть из более чем 20 компаний-перевозчиков.",
   },
   {
     number: "3",
     img: teamSlide3,
-    alt: "Команда водителей и специалистов MiTech",
-    text: "90% наших клиентов возвращаются к нам с новыми заказами или рекомендуют нас своим деловым партнерам, благодаря налаженным процессам и высокому уровню сервиса.",
+    alt: "Автомобильные грузоперевозки",
+    text: "Около 40 рейсов и 500 тонн грузов в месяц. Документы, таможенное оформление и охрану груза берем на себя.",
   },
 ];
 
 const safetyCards = [
   {
-    tag: "Крупногабаритные грузы",
-    text: "Безопасная доставка крупных грузов.",
+    tag: "Охлажденные продукты",
+    text: "Рефрижераторы поддерживают заданный температурный режим на всем маршруте.",
     to: "/services/transportation",
     dark: true,
     img: illustrationDelivery,
-    imgAlt: "Доставка крупногабаритных грузов",
+    imgAlt: "",
   },
   {
-    tag: "Техника",
-    text: "Если вы не нашли описание своего груза, вы можете связаться с нами для уточнения деталей",
-    to: "/contacts",
+    tag: "Замороженная продукция",
+    text: "Перевозим заморозку в 20-тонных рефрижераторах.",
+    to: "/services/transportation",
     dark: false,
   },
   {
-    tag: "Товары народного потребления",
-    text: "Мы обещаем надежность и оперативность доставки.",
+    tag: "Молочная продукция",
+    text: "Основная специализация: возим молочную продукцию для производителей Беларуси и России.",
     to: "/services/transportation",
     dark: true,
     img: illustrationMilk,
-    imgAlt: "Молочная продукция",
+    imgAlt: "",
     imgClass: "-bottom-6 right-12 max-h-[171px] tablet:max-h-[203px]",
     imgDesktopClass: "-bottom-6 right-12 max-h-[212px]",
   },
   {
-    tag: "Продукты",
-    text: "Будьте уверены, что наши рефрижераторы справятся.",
-    to: "/services/transportation",
+    tag: "Другие грузы",
+    text: "Не нашли свой груз? Опишите его — подберем транспорт в партнерской сети.",
+    to: "/prices",
     dark: false,
   },
 ];
 
 const faq = [
   {
-    question: "Сколько по времени занимают грузоперевозки?",
+    question: "Сколько едет груз из Беларуси в Россию?",
     answer:
-      "Срок зависит от маршрута и вида груза. Точные сроки уточняйте у менеджеров.",
+      "Из Беларуси в Москву, Московскую область и Санкт-Петербург — 1,5–2 суток, в Воронеж — около 3 суток. Обратные рейсы из России в Беларусь — в те же сроки.",
+    link: { to: "/prices", label: "Рассчитать перевозку" },
   },
   {
-    question: "Какие документы необходимы для перевоза груза?",
+    question: "Какие грузы вы перевозите?",
     answer:
-      "Перечень документов зависит от направления и типа груза. Подробности – у наших менеджеров.",
+      "Специализируемся на охлажденной и замороженной молочной продукции: возим ее в собственных 20-тонных рефрижераторах. Для других грузов подбираем транспорт в сети из более чем 20 компаний-перевозчиков.",
+    link: { to: "/services/transportation", label: "Подробнее о перевозках" },
   },
   {
-    question: "Какие расценки у ваших услуг?",
+    question: "Какие документы нужны для перевозки?",
     answer:
-      "Стоимость рассчитывается индивидуально. Актуальные цены смотрите на странице «Запрос стоимости».",
+      "Перевозка оформляется международной товарно-транспортной накладной CMR. Перечень сопроводительных документов зависит от вида продукции — менеджер сообщит его при расчете. Таможенное оформление организуем через партнеров, оно включено в стоимость.",
+    link: { to: "/services/freight-forwarding", label: "Об экспедировании" },
   },
   {
-    question: "Почему нужно обращаться именно в MiTech?",
-    answer: "Мы 13 лет перевозим грузы по России, Беларуси и странам СНГ.",
+    question: "Сколько стоит перевозка?",
+    answer:
+      "Стоимость зависит от маршрута, веса и объема груза, температурного режима и дополнительных услуг. Тарифы меняются быстро, поэтому прайс не публикуем: оставьте заявку — менеджер перезвонит с расчетом.",
+    link: { to: "/prices", label: "Рассчитать стоимость" },
+  },
+  {
+    question: "Какие условия оплаты?",
+    answer:
+      "Условия гибкие: работаем в удобной вам валюте, без НДС, по предоплате или с отсрочкой платежа. Условия фиксируем в договоре.",
+    link: { to: "/contacts", label: "Связаться с нами" },
+  },
+  {
+    question: "Застрахован ли груз в пути?",
+    answer:
+      "Ответственность перевозчика застрахована по Конвенции CMR. По запросу организуем охрану груза силами Департамента охраны МВД Республики Беларусь.",
+    link: { to: "/contacts", label: "Связаться с нами" },
+  },
+  {
+    question: "Работаете ли вы с другими странами СНГ?",
+    answer:
+      "Сейчас мы работаем по направлению Беларусь — Россия. Экспедирование по другим направлениям СНГ обсуждаем индивидуально — оставьте заявку.",
+    link: { to: "/prices", label: "Оставить заявку" },
   },
 ];
 

@@ -16,8 +16,7 @@
           Остались вопросы?
         </h2>
         <p class="text-sm leading-[normal] tablet:text-base desktop:max-w-[454px] desktop:text-xl font-normal">
-          Опишите что вас интересует и мы обязательно ответим вам в течение 10
-          минут
+          Опишите задачу — менеджер свяжется с вами в рабочее время: пн–пт, 08:00–20:00
         </p>
       </div>
 
@@ -105,8 +104,9 @@
             <span>
               Даю согласие на
               <a
-                href="./lorem.pdf"
+                href="/privacy-policy.pdf"
                 target="_blank"
+                rel="noopener"
                 class="underline"
                 @click.stop
               >
