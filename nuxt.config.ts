@@ -33,5 +33,9 @@ export default defineNuxtConfig({
 
   prismic: {
     endpoint: "mitech1"
+  },
+
+  routeRules: {
+    '/about': { redirect: { to: '/', statusCode: 301 } }
   }
 });
