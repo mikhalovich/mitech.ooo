@@ -10,6 +10,7 @@
         <h1
           class="flex flex-col items-center text-xl tablet:text-[2rem] desktop:text-[2.5rem] font-bold leading-tight"
         >
+          <span class="sr-only">Контакты MiTech — </span>
           <span class="flex items-center justify-center gap-1 tablet:gap-2">
             <span>MiTech –</span>
             <span
@@ -26,9 +27,8 @@
           <span class="-mt-1">на связи</span>
         </h1>
         <p class="text-base tablet:text-xl desktop:text-2xl font-normal">
-          Менеджеры компании с радостью ответят на ваши вопросы, произведут
-          расчет стоимости услуг и подготовят индивидуальное коммерческое
-          предложение.
+          Ответим на вопросы по перевозке, рассчитаем стоимость и подготовим
+          коммерческое предложение для вашей компании.
         </p>
       </div>
 
@@ -45,10 +45,14 @@
           >
             <img
               src="../assets/images/contacts-page/map.jpg"
-              alt="Карта: MITech, г. Гродно, ул. Гаспадарчая, 23/4-1"
+              alt="Офис MiTech на карте: г. Гродно, ул. Гаспадарчая, 23/4-1"
               class="h-full w-full object-cover"
             />
           </a>
+
+          <h2 class="text-base tablet:text-xl desktop:text-2xl font-bold">
+            Как нас найти
+          </h2>
 
           <address
             class="not-italic flex flex-col gap-2 text-sm tablet:text-base desktop:text-lg"
@@ -59,11 +63,36 @@
             </p>
             <p>
               <b>Телефон:</b>
-              <a href="tel:+375297827334">+375297827334</a>
+              <a href="tel:+375297827334" class="hover:underline">+375 (29) 782-73-34</a>
             </p>
             <p>
               <b>Email:</b>
-              <a href="mailto:contact@mitech.ooo">contact@mitech.ooo</a>
+              <a href="mailto:contact@mitech.ooo" class="hover:underline">contact@mitech.ooo</a>
+            </p>
+            <p>
+              <b>Режим работы:</b> пн–пт, 08:00–20:00
+            </p>
+            <p>
+              <b>Мессенджеры:</b>
+              <a
+                href="https://t.me/+375297827334"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline hover:text-accent-blue"
+              >
+                Telegram
+              </a>,
+              <a
+                href="https://wa.me/375297827334"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="underline hover:text-accent-blue"
+              >
+                WhatsApp
+              </a>
+            </p>
+            <p>
+              <b>Реквизиты:</b> ООО "ЭмАйТех", УНП 591037980
             </p>
           </address>
         </div>
@@ -83,7 +112,7 @@
                   class="h-5 w-5"
                 />
               </span>
-              <h2 :class="cardTitleClass">Обратная связь</h2>
+              <h2 :class="cardTitleClass">Написать нам</h2>
             </div>
 
             <div :class="cardBodyClass">
@@ -208,18 +237,22 @@ import {
 import { useChallengeV3 } from 'vue-recaptcha';
 import { handlePhoneInput, isValidPhone } from '~/utils/phone';
 
-useHead({
-  title: 'Грузоперевозки по РФ, РБ и странам СНГ: рассчитать стоимость',
-  meta: [
+useSeo({
+  title: 'Контакты MiTech в Гродно: телефон, адрес, e-mail, мессенджеры',
+  description:
+    'Контакты MiTech: г. Гродно, ул. Гаспадарчая, 23/4-1, оф. 205. Тел. +375 (29) 782-73-34, contact@mitech.ooo, Telegram, WhatsApp. Пн–Пт 08:00–20:00.',
+  jsonLd: [
     {
-      name: 'description',
-      content:
-        'Контакты MiTech /Адрес: РБ, г. Гродно, ул. Гаспадарчая, 23/4-1, оф. 205, 230005. Тел.: +375297827334, contact@mitech.ooo. Схема проезда'
+      '@context': 'https://schema.org',
+      '@type': 'ContactPage',
+      name: 'Контакты MiTech',
+      url: 'https://mitech.ooo/contacts',
+      mainEntity: { '@id': 'https://mitech.ooo/#organization' }
     },
-    {
-      name: 'keywords',
-      content: 'контакты транспортной компании, адрес транспортной компании'
-    }
+    breadcrumbJsonLd([
+      { name: 'Главная', path: '/' },
+      { name: 'Контакты', path: '/contacts' }
+    ])
   ]
 });
 

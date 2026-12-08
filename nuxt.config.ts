@@ -16,13 +16,15 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
+      siteUrl: 'https://mitech.ooo',
       gtm: {
         id: 'GTM-M62Z5K4M',
         enabled: true,
       },
       robots: {
         UserAgent: '*',
-        Disallow: '/assets/svg/arrow.svg'
+        Disallow: '/privacy-policy.pdf',
+        Sitemap: 'https://mitech.ooo/sitemap.xml'
       },
       recaptcha: {
         v2SiteKey: '6LfTr1gpAAAAAFkdO2iq5hzwjjlBez9UtwLR1CM5',

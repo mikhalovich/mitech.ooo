@@ -169,14 +169,28 @@ const advantages = [
   }
 ];
 
-useHead({
+useSeo({
   title: 'Рефрижераторные перевозки Беларусь — Россия | MiTech',
-  meta: [
+  description:
+    'Рефрижераторные перевозки из Беларуси в Москву, Санкт-Петербург и Воронеж и обратно: 20-тонные машины, срок от 1,5 суток, CMR-страхование. Запросите расчет.',
+  jsonLd: [
     {
-      name: 'description',
-      content:
-        'Рефрижераторные перевозки из Беларуси в Москву, Санкт-Петербург и Воронеж и обратно: 20-тонные машины, срок от 1,5 суток, CMR-страхование. Запросите расчет.'
-    }
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Рефрижераторные грузоперевозки Беларусь — Россия',
+      serviceType: 'Рефрижераторные автомобильные грузоперевозки',
+      provider: { '@id': 'https://mitech.ooo/#organization' },
+      areaServed: [
+        { '@type': 'Country', name: 'Беларусь' },
+        { '@type': 'Country', name: 'Россия' }
+      ],
+      url: 'https://mitech.ooo/services/transportation'
+    },
+    breadcrumbJsonLd([
+      { name: 'Главная', path: '/' },
+      { name: 'Услуги', path: '/services' },
+      { name: 'Грузоперевозки Беларусь — Россия', path: '/services/transportation' }
+    ])
   ]
 });
 </script>

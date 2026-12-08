@@ -193,14 +193,28 @@
 </template>
 
 <script setup>
-useHead({
+useSeo({
   title: "Экспедирование грузов Беларусь — Россия | MiTech, Гродно",
-  meta: [
+  description:
+    "Экспедирование грузов между Беларусью и Россией: подбор транспорта, маршрут, документы и таможенное оформление через партнеров. Запросите расчет у MiTech.",
+  jsonLd: [
     {
-      name: "description",
-      content:
-        "Экспедирование грузов между Беларусью и Россией: подбор транспорта, маршрут, документы и таможенное оформление через партнеров. Запросите расчет у MiTech.",
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Экспедирование грузов",
+      serviceType: "Экспедирование грузов",
+      provider: { "@id": "https://mitech.ooo/#organization" },
+      areaServed: [
+        { "@type": "Country", name: "Беларусь" },
+        { "@type": "Country", name: "Россия" },
+      ],
+      url: "https://mitech.ooo/services/freight-forwarding",
     },
+    breadcrumbJsonLd([
+      { name: "Главная", path: "/" },
+      { name: "Услуги", path: "/services" },
+      { name: "Экспедирование грузов", path: "/services/freight-forwarding" },
+    ]),
   ],
 });
 </script>

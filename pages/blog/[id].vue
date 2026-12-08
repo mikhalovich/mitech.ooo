@@ -19,7 +19,7 @@
 
         <div class="flex flex-col gap-[52px] desktop:max-w-[697px]">
           <div class="flex flex-col gap-8">
-            <nav aria-label="breadcrumb">
+            <nav aria-label="Хлебные крошки">
               <ol
                 class="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm leading-[1.4] tracking-[0.01em] desktop:text-base"
               >
@@ -329,31 +329,54 @@ const formattedDate = computed(() => {
 const crumbs = computed(() => [
   { label: "Главная", to: "/" },
   { label: "Блог", to: "/blog" },
-  { label: "Статья" },
   { label: post.value?.title },
 ]);
 
-// Динамические SEO-метатеги
-useHead(() => {
-  const title = post.value?.title
-    ? `${post.value.title} | MiTech`
-    : "Блог | MiTech";
-  const description = lead.value || post.value?.title || "";
-  const image = post.value?.img?.url;
-  return {
-    title,
-    meta: [
-      { name: "description", content: description },
-      { property: "og:type", content: "article" },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      ...(image ? [{ property: "og:image", content: image }] : []),
-      ...(post.value?.date
-        ? [{ property: "article:published_time", content: post.value.date }]
-        : []),
-    ],
-  };
+// Динамические SEO-метатеги и JSON-LD
+useSeo({
+  title: () =>
+    post.value?.meta_title ||
+    (post.value?.title ? `${post.value.title} | MiTech` : "Блог | MiTech"),
+  description: () =>
+    post.value?.meta_description || lead.value || post.value?.title || "",
+  ogType: "article",
+  ogImage: () => post.value?.og_image?.url || post.value?.img?.url,
+  articleModifiedTime: () => page.value?.last_publication_date,
+  jsonLd: () => {
+    const uid = post.value?.uid || route.params.id;
+    const canonical = `https://mitech.ooo/blog/${uid}`;
+    const title = post.value?.title || "";
+    const image = post.value?.og_image?.url || post.value?.img?.url;
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: title,
+        ...(image ? { image } : {}),
+        ...(post.value?.date ? { datePublished: post.value.date } : {}),
+        ...(page.value?.last_publication_date
+          ? { dateModified: page.value.last_publication_date }
+          : {}),
+        author: { "@id": "https://mitech.ooo/#organization" },
+        publisher: { "@id": "https://mitech.ooo/#organization" },
+        mainEntityOfPage: canonical,
+      },
+      breadcrumbJsonLd([
+        { name: "Главная", path: "/" },
+        { name: "Блог", path: "/blog" },
+        { name: title || "Статья", path: `/blog/${uid}` },
+      ]),
+    ];
+  },
 });
+
+useHead(() => ({
+  meta: [
+    ...(post.value?.date
+      ? [{ property: "article:published_time", content: post.value.date }]
+      : []),
+  ],
+}));
 </script>
 
 <style scoped>

@@ -609,13 +609,30 @@ import iconSmile from "~/assets/svg/index-page/Vector-4.svg";
 import illustrationDelivery from "~/assets/svg/index-page/Group.svg";
 import illustrationMilk from "~/assets/svg/index-page/Group (1).svg";
 
-useHead({
+useSeo({
   title: "Грузоперевозки Беларусь — Россия рефрижератором | MiTech",
-  meta: [
+  description:
+    "Грузоперевозки между Беларусью и Россией рефрижераторами 20 т: молочная, охлажденная и замороженная продукция. Доставка в Москву за 1,5–2 суток. Расчет онлайн.",
+  jsonLd: () => [
     {
-      name: "description",
-      content:
-        "Грузоперевозки между Беларусью и Россией рефрижераторами 20 т: молочная, охлажденная и замороженная продукция. Доставка в Москву за 1,5–2 суток. Расчет онлайн.",
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "MiTech",
+      url: "https://mitech.ooo/",
+      inLanguage: "ru",
+      publisher: { "@id": "https://mitech.ooo/#organization" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 });

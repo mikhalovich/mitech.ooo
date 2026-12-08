@@ -3,7 +3,7 @@
     <div v-if="isLoading" class="loader"></div>
     <div v-else class="flex flex-col gap-5 desktop:gap-9 py-5 tablet:py-10">
       <div class="flex flex-col gap-3 tablet:gap-4">
-        <nav aria-label="breadcrumb">
+        <nav aria-label="Хлебные крошки">
           <ol
             class="flex items-center gap-2 text-sm leading-[1.4] tracking-[0.01em] text-content-muted desktop:text-base"
           >
@@ -32,7 +32,7 @@
           <h1
             class="text-xl font-bold leading-tight text-content-blog tablet:text-[32px] tablet:leading-[1.1] tablet:text-content-main desktop:text-[40px]"
           >
-            Блог
+            Блог о грузоперевозках и логистике
           </h1>
           <div
             class="flex flex-col gap-3 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-16 desktop:gap-3"
@@ -40,8 +40,8 @@
             <p
               class="text-base leading-[1.2] text-content-muted tablet:max-w-[528px] tablet:leading-[1.4] desktop:max-w-[645px] desktop:text-lg"
             >
-              Логистические услуги позволяют сократить время доставки грузов и
-              минимизировать риски потерь и повреждений.
+              Разбираем документы, сроки доставки и особенности перевозки
+              температурных грузов между Беларусью и Россией.
             </p>
             <div
               v-if="isPost"
@@ -190,11 +190,11 @@
             v-else
             class="flex flex-col items-center justify-center gap-4 py-16 text-center tablet:gap-5 tablet:py-5 desktop:gap-4 desktop:py-16"
           >
-            <h2
+            <p
               class="max-w-[316px] text-sm font-normal leading-[1.4] text-content-muted"
             >
               К сожалению, новостей сейчас нет, но они скоро появятся
-            </h2>
+            </p>
           </div>
 
           <div v-if="hasMore" class="flex justify-center mt-5 desktop:mt-10">
@@ -214,6 +214,25 @@
 
 <script setup>
 const PAGE_SIZE = 6;
+
+useSeo({
+  title: "Блог MiTech: грузоперевозки и логистика Беларусь — Россия",
+  description:
+    "Статьи MiTech о грузоперевозках между Беларусью и Россией: документы, сроки, рефрижераторная логистика и практические советы для логистов и закупщиков.",
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Блог о грузоперевозках и логистике",
+      url: "https://mitech.ooo/blog",
+      publisher: { "@id": "https://mitech.ooo/#organization" },
+    },
+    breadcrumbJsonLd([
+      { name: "Главная", path: "/" },
+      { name: "Блог", path: "/blog" },
+    ]),
+  ],
+});
 
 const { client } = usePrismic();
 
