@@ -12,25 +12,18 @@
         class="max-w-container-narrow mx-auto text-2xl tablet:text-[44px] desktop:text-[56px] leading-[1.1] font-bold mb-2 tablet:mb-5"
       >
         <span class="block overflow-hidden pb-1">
-          <span
-            data-anim="hero-line"
-            class="inline-block will-change-transform"
-          >
+          <span class="inline-block">
             Грузоперевозки
           </span>
         </span>
         <span class="block overflow-hidden pb-1">
-          <span
-            data-anim="hero-line"
-            class="inline-block will-change-transform"
-          >
+          <span class="inline-block">
             Беларусь — Россия
           </span>
         </span>
       </h1>
       <p
-        data-anim="hero-sub"
-        class="text-base tablet:text-xl desktop:text-2xl leading-[1.3] tablet:leading-[1.1] font-normal text-black mb-4 tablet:mb-8 will-change-transform"
+        class="text-base tablet:text-xl desktop:text-2xl leading-[1.3] tablet:leading-[1.1] font-normal text-black mb-4 tablet:mb-8"
       >
         Рефрижераторные перевозки молочной и замороженной продукции с 2012 года
       </p>
@@ -39,10 +32,9 @@
         class="max-w-container-narrow mx-auto flex flex-col tablet:flex-row tablet:items-center gap-3 tablet:gap-5 desktop:gap-12 text-left"
       >
         <img
-          data-anim="hero-media"
           :src="heroDriver"
           alt="Водитель у грузового автомобиля перед рейсом"
-          class="w-[300px] h-[180px] max-w-full tablet:w-[385px] tablet:h-[385px] desktop:w-[450px] desktop:h-[450px] tablet:shrink-0 mx-auto tablet:mx-0 rounded-card-xl object-cover will-change-transform"
+          class="w-[300px] h-[180px] max-w-full tablet:w-[385px] tablet:h-[385px] desktop:w-[450px] desktop:h-[450px] tablet:shrink-0 mx-auto tablet:mx-0 rounded-card-xl object-cover"
         />
 
         <div
@@ -55,8 +47,7 @@
             <div
               v-for="(stat, index) in stats"
               :key="stat.title"
-              data-anim="hero-stat"
-              class="flex cursor-pointer items-center gap-4 tablet:gap-5 desktop:gap-9 min-h-[58px] tablet:min-h-[76px] desktop:min-h-[90px] py-1 will-change-transform"
+              class="flex cursor-pointer items-center gap-4 tablet:gap-5 desktop:gap-9 min-h-[58px] tablet:min-h-[76px] desktop:min-h-[90px] py-1"
               @click="activeStatIndex = index"
             >
               <span
@@ -97,9 +88,8 @@
           </div>
 
           <NuxtLink
-            data-anim="hero-cta"
             to="/prices"
-            class="self-center tablet:self-start inline-flex items-center gap-2 rounded-full bg-surface-green px-6 py-3 text-sm tablet:text-base leading-none font-medium text-accent-green transition-colors hover:bg-accent-green hover:text-bg-main will-change-transform"
+            class="self-center tablet:self-start inline-flex items-center gap-2 rounded-full bg-surface-green px-6 py-3 text-sm tablet:text-base leading-none font-medium text-accent-green transition-colors hover:bg-accent-green hover:text-bg-main"
           >
             Рассчитать стоимость
             <img :src="arrowGreen" alt="" class="w-4 h-4" />
@@ -1051,84 +1041,6 @@ onMounted(() => {
           context.conditions;
 
         if (reduceMotion) return;
-
-        // 1. Hero (Frame 58 -> Frame 54: 1.0s, tilted lines + vertical rise)
-        const heroTl = $gsap.timeline({
-          defaults: { ease: "power3.out" },
-        });
-
-        if (isTabletUp) {
-          heroTl
-            .from('[data-anim="hero-line"]', {
-              yPercent: 115,
-              rotation: -10,
-              transformOrigin: "left bottom",
-              opacity: 0,
-              duration: 1.0,
-              stagger: 0.12,
-              clearProps: "transform",
-            })
-            .from(
-              '[data-anim="hero-sub"]',
-              {
-                y: 40,
-                opacity: 0,
-                duration: 0.85,
-                ease: "power2.out",
-              },
-              "-=0.65",
-            )
-            .from(
-              '[data-anim="hero-media"]',
-              {
-                y: 72,
-                opacity: 0,
-                duration: 0.95,
-              },
-              "-=0.6",
-            )
-            .from(
-              '[data-anim="hero-stat"]',
-              {
-                y: 44,
-                opacity: 0,
-                duration: 0.75,
-                stagger: 0.1,
-                ease: "power2.out",
-              },
-              "-=0.75",
-            )
-            .from(
-              '[data-anim="hero-cta"]',
-              {
-                y: 32,
-                opacity: 0,
-                duration: 0.7,
-                ease: "power2.out",
-              },
-              "-=0.5",
-            );
-        } else {
-          heroTl
-            .from('[data-anim="hero-line"]', {
-              y: 24,
-              opacity: 0,
-              duration: 0.7,
-              stagger: 0.1,
-              ease: "power2.out",
-            })
-            .from(
-              '[data-anim="hero-sub"], [data-anim="hero-media"], [data-anim="hero-stat"], [data-anim="hero-cta"]',
-              {
-                y: 24,
-                opacity: 0,
-                duration: 0.65,
-                stagger: 0.08,
-                ease: "power2.out",
-              },
-              "-=0.45",
-            );
-        }
 
         // 2. Международные автомобильные грузоперевозки (Frame 54 -> Frame 37 -> Frame 43)
         if (isTabletUp) {
