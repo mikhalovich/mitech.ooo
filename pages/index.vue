@@ -48,36 +48,50 @@
         <div
           class="flex flex-col gap-3 tablet:gap-8 desktop:gap-12 w-full tablet:flex-1"
         >
-          <div class="flex flex-col gap-2 tablet:gap-5">
+          <div
+            data-anim="hero-stats"
+            class="flex flex-col gap-2 tablet:gap-5"
+          >
             <div
               v-for="(stat, index) in stats"
               :key="stat.title"
               data-anim="hero-stat"
-              class="flex items-center gap-4 tablet:gap-5 desktop:gap-9 will-change-transform"
-              :class="
-                index === 0
-                  ? 'py-1'
-                  : 'min-h-[58px] tablet:min-h-[76px] desktop:min-h-[90px]'
-              "
+              class="flex cursor-pointer items-center gap-4 tablet:gap-5 desktop:gap-9 min-h-[58px] tablet:min-h-[76px] desktop:min-h-[90px] py-1 will-change-transform"
+              @click="activeStatIndex = index"
             >
               <span
-                class="w-1 shrink-0 self-stretch rounded-full"
-                :class="index === 0 ? 'bg-accent-green' : 'bg-border-light'"
+                class="w-1 shrink-0 self-stretch rounded-full transition-colors duration-300"
+                :class="
+                  index === activeStatIndex
+                    ? 'bg-accent-green'
+                    : 'bg-border-light'
+                "
                 aria-hidden="true"
               />
-              <div class="flex flex-col gap-2">
+              <div class="flex flex-col">
                 <p
-                  class="text-base tablet:text-xl desktop:text-2xl leading-[1.3] font-bold"
-                  :class="index === 0 ? 'text-black' : 'text-content-main'"
+                  class="text-base tablet:text-xl desktop:text-2xl leading-[1.3] font-bold transition-colors duration-300"
+                  :class="
+                    index === activeStatIndex
+                      ? 'text-black'
+                      : 'text-content-main'
+                  "
                 >
                   {{ stat.title }}
                 </p>
-                <p
-                  v-if="stat.text"
-                  class="text-sm tablet:text-base desktop:text-lg leading-[1.2] font-normal text-content-muted"
+                <div
+                  class="stat-desc"
+                  :class="{ 'stat-desc--active': index === activeStatIndex }"
                 >
-                  {{ stat.text }}
-                </p>
+                  <div class="overflow-hidden">
+                    <p
+                      v-if="stat.text"
+                      class="pt-2 text-sm tablet:text-base desktop:text-lg leading-[1.2] font-normal text-content-muted"
+                    >
+                      {{ stat.text }}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -597,7 +611,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from "vue";
+import { ref, onMounted, onBeforeUnmount } from "vue";
 import sliderClients from "~/assets/data/sliderClients.json";
 import heroDriver from "~/assets/svg/index-page/hero-driver.jpg";
 import teamParking from "~/assets/svg/index-page/team-parking.jpg";
@@ -626,13 +640,21 @@ useHead({
 const clients = Object.values(sliderClients);
 const clientImg = (img) => `/${img.replace(/^\.\//, "")}`;
 
+const activeStatIndex = ref(0);
+
 const stats = [
   {
     title: "С 2012 года на рынке",
     text: "Транспортно-экспедиционная компания из Гродно",
   },
-  { title: "≈ 40 рейсов в месяц" },
-  { title: "≈ 500 тонн грузов ежемесячно" },
+  {
+    title: "≈ 40 рейсов в месяц",
+    text: "Собственные рефрижераторы и 20+ компаний-партнеров",
+  },
+  {
+    title: "≈ 500 тонн грузов ежемесячно",
+    text: "20-тонные рефрижераторы с контролем температуры",
+  },
 ];
 
 const services = [
@@ -767,8 +789,249 @@ const faq = [
 const rootRef = ref(null);
 let ctx = null;
 let onWindowLoad = null;
+let cleanupHeroSteps = null;
 
 onMounted(() => {
+  if (window.scrollY > 80) {
+    activeStatIndex.value = stats.length - 1;
+  }
+
+  let isLocked = false;
+  let lockedDir = 0;
+  let stepChangeTime = 0;
+  let lastWheelTime = 0;
+  let lastAccumTime = 0;
+  let prevAbsDelta = 0;
+  let minDecayedDelta = Infinity;
+  let accelCount = 0;
+  let accumDelta = 0;
+  let touchStartY = 0;
+  let touchStepped = false;
+  let touchNeedsInitialScroll = false;
+
+  const engageLock = (dir, now, initialAbsDelta = 0) => {
+    isLocked = true;
+    lockedDir = dir;
+    stepChangeTime = now;
+    lastWheelTime = now;
+    prevAbsDelta = initialAbsDelta;
+    minDecayedDelta = Infinity;
+    accelCount = 0;
+    accumDelta = 0;
+  };
+
+  const isHeroGateReadyForDown = () => {
+    const heroEl = rootRef.value?.querySelector('[data-anim="hero"]');
+    const statsEl = rootRef.value?.querySelector('[data-anim="hero-stats"]');
+    if (!heroEl || !statsEl) return false;
+    if (heroEl.getBoundingClientRect().bottom <= 80) return false;
+    return statsEl.getBoundingClientRect().bottom <= window.innerHeight - 16;
+  };
+
+  const isHeroGateReadyForUp = () => window.scrollY <= 4;
+
+  const normalizeDeltaY = (e) => {
+    if (e.deltaMode === 1) return e.deltaY * 32;
+    if (e.deltaMode === 2) return e.deltaY * window.innerHeight;
+    return e.deltaY;
+  };
+
+  const onWheel = (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+    const dy = normalizeDeltaY(e);
+    const absDelta = Math.abs(dy);
+    if (absDelta < 0.5) return;
+
+    const dir = dy > 0 ? 1 : -1;
+    const now = performance.now();
+
+    // При возврате снизу страницы даем доскроллить до верха и останавливаемся на 3-м пункте
+    if (dir < 0 && !isHeroGateReadyForUp()) {
+      engageLock(-1, now, absDelta);
+      return;
+    }
+
+    // Поглощаем остаточную инерцию текущего жеста скролла, чтобы скролл останавливался на каждом пункте
+    if (isLocked) {
+      const gap = now - lastWheelTime;
+      const elapsed = now - stepChangeTime;
+      lastWheelTime = now;
+
+      let shouldUnlock = false;
+      if (dir !== lockedDir) {
+        shouldUnlock = true;
+      } else if (gap > 130 && elapsed >= 260) {
+        shouldUnlock = true;
+      } else {
+        if (absDelta < prevAbsDelta) {
+          minDecayedDelta = Math.min(minDecayedDelta, absDelta);
+          accelCount = 0;
+        } else if (
+          elapsed >= 380 &&
+          minDecayedDelta <= 15 &&
+          absDelta >= Math.max(16, minDecayedDelta * 2.2)
+        ) {
+          accelCount += 1;
+          if (accelCount >= 2) {
+            shouldUnlock = true;
+          }
+        }
+        prevAbsDelta = absDelta;
+      }
+
+      if (!shouldUnlock) {
+        if (
+          (dir > 0 && isHeroGateReadyForDown()) ||
+          (dir < 0 && isHeroGateReadyForUp())
+        ) {
+          e.preventDefault();
+        }
+        return;
+      }
+
+      isLocked = false;
+      accumDelta = 0;
+    }
+
+    if (now - lastAccumTime > 250) {
+      accumDelta = 0;
+    }
+    lastAccumTime = now;
+
+    if (dir > 0) {
+      if (!isHeroGateReadyForDown()) return;
+      if (activeStatIndex.value < stats.length - 1) {
+        e.preventDefault();
+        accumDelta = Math.max(0, accumDelta) + absDelta;
+        if (accumDelta >= 14) {
+          activeStatIndex.value += 1;
+          engageLock(1, now, absDelta);
+        }
+      }
+    } else {
+      if (!isHeroGateReadyForUp()) return;
+      if (activeStatIndex.value > 0) {
+        e.preventDefault();
+        accumDelta = Math.min(0, accumDelta) - absDelta;
+        if (accumDelta <= -14) {
+          activeStatIndex.value -= 1;
+          engageLock(-1, now, absDelta);
+        }
+      }
+    }
+  };
+
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartY = e.touches[0].clientY;
+    touchStepped = false;
+    touchNeedsInitialScroll = !isHeroGateReadyForDown();
+  };
+
+  const onTouchMove = (e) => {
+    if (e.touches.length !== 1) return;
+    const currentY = e.touches[0].clientY;
+    const dy = touchStartY - currentY;
+    if (Math.abs(dy) < 6) return;
+
+    if (dy > 0) {
+      if (touchNeedsInitialScroll && !isHeroGateReadyForDown()) {
+        touchStartY = currentY;
+        return;
+      }
+      touchNeedsInitialScroll = false;
+
+      if (touchStepped || activeStatIndex.value < stats.length - 1) {
+        if (!isHeroGateReadyForDown()) return;
+        e.preventDefault();
+        if (
+          !touchStepped &&
+          dy >= 28 &&
+          activeStatIndex.value < stats.length - 1
+        ) {
+          activeStatIndex.value += 1;
+          touchStepped = true;
+        }
+      }
+    } else {
+      if (!isHeroGateReadyForUp()) {
+        touchStartY = currentY;
+        touchStepped = true;
+        return;
+      }
+      if (touchStepped || activeStatIndex.value > 0) {
+        e.preventDefault();
+        if (!touchStepped && dy <= -28 && activeStatIndex.value > 0) {
+          activeStatIndex.value -= 1;
+          touchStepped = true;
+        }
+      }
+    }
+  };
+
+  const onKeyDown = (e) => {
+    const tag = e.target?.tagName;
+    if (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      tag === "BUTTON" ||
+      tag === "A" ||
+      tag === "SUMMARY" ||
+      e.target?.isContentEditable
+    ) {
+      return;
+    }
+
+    const isDownKey =
+      e.key === "ArrowDown" ||
+      e.key === "PageDown" ||
+      (e.key === " " && !e.shiftKey);
+    const isUpKey =
+      e.key === "ArrowUp" ||
+      e.key === "PageUp" ||
+      (e.key === " " && e.shiftKey);
+
+    if (
+      isDownKey &&
+      isHeroGateReadyForDown() &&
+      activeStatIndex.value < stats.length - 1
+    ) {
+      e.preventDefault();
+      activeStatIndex.value += 1;
+    } else if (
+      isUpKey &&
+      isHeroGateReadyForUp() &&
+      activeStatIndex.value > 0
+    ) {
+      e.preventDefault();
+      activeStatIndex.value -= 1;
+    }
+  };
+
+  const onScroll = () => {
+    const heroEl = rootRef.value?.querySelector('[data-anim="hero"]');
+    if (!heroEl) return;
+    if (heroEl.getBoundingClientRect().bottom <= 80) {
+      activeStatIndex.value = stats.length - 1;
+    }
+  };
+
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: false });
+  window.addEventListener("keydown", onKeyDown);
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  cleanupHeroSteps = () => {
+    window.removeEventListener("wheel", onWheel);
+    window.removeEventListener("touchstart", onTouchStart);
+    window.removeEventListener("touchmove", onTouchMove);
+    window.removeEventListener("keydown", onKeyDown);
+    window.removeEventListener("scroll", onScroll);
+  };
   const { $gsap, $ScrollTrigger } = useNuxtApp();
   if (!$gsap || !$ScrollTrigger || !rootRef.value) return;
 
@@ -1257,7 +1520,9 @@ onMounted(() => {
   }
 });
 
-onUnmounted(() => {
+onBeforeUnmount(() => {
+  cleanupHeroSteps?.();
+  cleanupHeroSteps = null;
   if (onWindowLoad) {
     window.removeEventListener("load", onWindowLoad);
     onWindowLoad = null;
@@ -1268,6 +1533,24 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
+.stat-desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.stat-desc--active {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stat-desc {
+    transition:
+      grid-template-rows 0.3s ease-out,
+      opacity 0.25s ease-out;
+  }
+}
 .section-title {
   @apply max-w-container-service mx-auto mb-5 tablet:mb-8 text-center text-xl tablet:text-[32px] desktop:text-[40px] leading-[1.35] tablet:leading-[1.1] font-bold;
 }

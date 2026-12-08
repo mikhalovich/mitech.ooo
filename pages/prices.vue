@@ -26,7 +26,9 @@
           </span>
           <span class="-mt-1">расчет</span>
         </h1>
-        <p class="max-w-container-narrow text-center text-base laptop:text-xl text-content-muted">
+        <p
+          class="max-w-container-narrow text-center text-base laptop:text-xl text-content-muted"
+        >
           Цены на перевозку быстро меняются, поэтому мы не публикуем прайс.
           Заполните форму — менеджер перезвонит с расчетом в течение часа в
           рабочее время: пн–пт, 08:00–20:00.
@@ -51,8 +53,12 @@
               <h2 :class="cardTitleClass">Направление</h2>
             </div>
             <div :class="cardBodyClass">
-              <div class="flex items-start gap-2">
-                <label class="flex flex-col gap-2 laptop:gap-1 flex-1 min-w-0">
+              <div
+                class="flex flex-col tablet:flex-row tablet:items-start gap-2"
+              >
+                <label
+                  class="flex flex-col gap-2 laptop:gap-1 w-full tablet:w-auto tablet:flex-1 min-w-0"
+                >
                   <span :class="labelClass"
                     >Откуда<span class="text-error ml-0.5" aria-hidden="true"
                       >*</span
@@ -81,18 +87,20 @@
 
                 <button
                   type="button"
-                  class="mt-[26px] laptop:mt-[30px] h-6 w-6 shrink-0 flex items-center justify-center rounded-input hover:bg-bg-subtle"
+                  class="self-center tablet:self-auto tablet:mt-[26px] laptop:mt-[30px] h-8 w-8 tablet:h-6 tablet:w-6 shrink-0 flex items-center justify-center rounded-input hover:bg-bg-subtle"
                   aria-label="Поменять города местами"
                   @click="swapCities"
                 >
                   <img
                     src="../assets/svg/prices-page/swap.svg"
                     alt=""
-                    class="h-4 w-[18px]"
+                    class="h-4 w-[18px] rotate-90 tablet:rotate-0 transition-transform"
                   />
                 </button>
 
-                <label class="flex flex-col gap-2 laptop:gap-1 flex-1 min-w-0">
+                <label
+                  class="flex flex-col gap-2 laptop:gap-1 w-full tablet:w-auto tablet:flex-1 min-w-0"
+                >
                   <span :class="labelClass"
                     >Куда<span class="text-error ml-0.5" aria-hidden="true"
                       >*</span
@@ -212,7 +220,7 @@
                   Дополнительные услуги
                 </legend>
                 <div
-                  class="grid grid-cols-2 gap-x-6 gap-y-2.5 laptop:flex laptop:gap-12"
+                  class="grid grid-cols-2 gap-x-6 gap-y-2.5 laptop:flex laptop:flex-wrap laptop:gap-x-8 laptop:gap-y-2.5"
                 >
                   <div
                     v-for="opt in serviceOptions"
@@ -280,10 +288,10 @@
                       :placeholder="f.placeholder"
                       :class="inputClass"
                       @input="f.key === 'phone' && onPhoneInput($event)"
-                      @change="v$[f.key].$touch"
+                      @change="v$[f.key]?.$touch()"
                     />
                   </span>
-                  <span v-if="v$[f.key].$error" :class="errorClass">{{
+                  <span v-if="v$[f.key]?.$error" :class="errorClass">{{
                     v$[f.key].$errors[0]?.$message
                   }}</span>
                 </label>
@@ -440,7 +448,7 @@ const errorClass = "text-sm text-error";
 
 const serviceOptions = [
   { key: "temperature", label: "Температурный режим" },
-  { key: "convoy", label: "Охрана груза (МВД РБ)" },
+  { key: "convoy", label: "Охрана груза" },
   { key: "insurance", label: "Страхование" },
   { key: "consolidatedCargo", label: "Сборный груз" },
   { key: "adr", label: "АДР" },
@@ -473,14 +481,14 @@ const contactFields = [
     label: "Компания",
     placeholder: "Введите название компании",
     type: "text",
-    required: true,
+    required: false,
   },
   {
     key: "address",
     label: "Адрес компании",
     placeholder: "Введите адрес компании",
     type: "text",
-    required: true,
+    required: false,
   },
   {
     key: "email",
@@ -533,12 +541,6 @@ const onPhoneInput = (event) =>
 
 const rules = computed(() => {
   return {
-    company: {
-      required: helpers.withMessage("Это поле обязательное", required),
-    },
-    address: {
-      required: helpers.withMessage("Это поле обязательное", required),
-    },
     name: {
       required: helpers.withMessage("Это поле обязательное", required),
     },
@@ -574,8 +576,6 @@ const rules = computed(() => {
 const isButtonDisabled = computed(() => {
   const emailPattern = new RegExp("^.+@.+\\..+$");
   return !(
-    formData.company &&
-    formData.address &&
     formData.name &&
     formData.phone &&
     formData.cargo &&
