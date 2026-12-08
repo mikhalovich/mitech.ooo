@@ -12,14 +12,10 @@
         class="max-w-container-narrow mx-auto text-2xl tablet:text-[44px] desktop:text-[56px] leading-[1.1] font-bold mb-2 tablet:mb-5"
       >
         <span class="block overflow-hidden pb-1">
-          <span class="inline-block">
-            Грузоперевозки
-          </span>
+          <span class="inline-block"> Грузоперевозки </span>
         </span>
         <span class="block overflow-hidden pb-1">
-          <span class="inline-block">
-            Беларусь — Россия
-          </span>
+          <span class="inline-block"> Беларусь — Россия </span>
         </span>
       </h1>
       <p
@@ -40,10 +36,7 @@
         <div
           class="flex flex-col gap-3 tablet:gap-8 desktop:gap-12 w-full tablet:flex-1"
         >
-          <div
-            data-anim="hero-stats"
-            class="flex flex-col gap-2 tablet:gap-5"
-          >
+          <div data-anim="hero-stats" class="flex flex-col gap-2 tablet:gap-5">
             <div
               v-for="(stat, index) in stats"
               :key="stat.title"
@@ -127,8 +120,8 @@
           замороженная молочная продукция.
         </p>
         <p>
-          Работаем на собственных 20-тонных рефрижераторах и через сеть из
-          более чем 20 компаний-перевозчиков. Срок доставки до Москвы и
+          Работаем на собственных 20-тонных рефрижераторах и через сеть из более
+          чем 20 компаний-перевозчиков. Срок доставки до Москвы и
           Санкт-Петербурга — 1,5–2 суток, до Воронежа — 3 суток.
         </p>
       </div>
@@ -603,10 +596,10 @@
 <script setup>
 import { ref, onMounted, onBeforeUnmount } from "vue";
 import sliderClients from "~/assets/data/sliderClients.json";
-import heroDriver from "~/assets/svg/index-page/hero-driver.jpg";
-import teamParking from "~/assets/svg/index-page/team-parking.jpg";
-import teamSlide2 from "~/assets/svg/index-page/team-slide-2.png";
-import teamSlide3 from "~/assets/svg/index-page/team-slide-3.png";
+import heroDriver from "~/assets/svg/index-page/hero-driver.webp";
+import teamParking from "~/assets/svg/index-page/team-parking.webp";
+import teamSlide2 from "~/assets/svg/index-page/team-slide-2.webp";
+import teamSlide3 from "~/assets/svg/index-page/team-slide-3.webp";
 import arrowGreen from "~/assets/svg/index-page/Frame 1336586038.svg";
 import iconWheel from "~/assets/svg/index-page/Vector-2.svg";
 import iconPuzzle from "~/assets/svg/index-page/Vector-1.svg";
@@ -991,11 +984,7 @@ onMounted(() => {
     ) {
       e.preventDefault();
       activeStatIndex.value += 1;
-    } else if (
-      isUpKey &&
-      isHeroGateReadyForUp() &&
-      activeStatIndex.value > 0
-    ) {
+    } else if (isUpKey && isHeroGateReadyForUp() && activeStatIndex.value > 0) {
       e.preventDefault();
       activeStatIndex.value -= 1;
     }
