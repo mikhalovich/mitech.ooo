@@ -711,7 +711,7 @@ const teamSlides = [
 const safetyCards = [
   {
     tag: "Охлажденные продукты",
-    text: "Рефрижераторы поддерживают заданный температурный режим на всем маршруте.",
+    text: "Рефрижераторы поддерживают температурный режим на всем маршруте.",
     to: "/services/transportation",
     dark: true,
     img: illustrationDelivery,
