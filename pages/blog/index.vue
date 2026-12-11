@@ -237,10 +237,30 @@ useSeo({
 const { client } = usePrismic();
 
 const { data, pending } = await useAsyncData("blog-posts", () =>
-  client.getAllByType("post"),
+  client.getAllByType("post", {
+    orderings: [
+      { field: "my.post.date", direction: "desc" },
+      { field: "document.first_publication_date", direction: "desc" },
+    ],
+  }),
 );
 
-const posts = computed(() => data.value || []);
+function getPostTimestamp(post) {
+  const rawDate = post?.data?.date || post?.first_publication_date;
+  const time = rawDate ? new Date(rawDate).getTime() : 0;
+  return Number.isNaN(time) ? 0 : time;
+}
+
+const posts = computed(() =>
+  [...(data.value || [])].sort((a, b) => {
+    const diff = getPostTimestamp(b) - getPostTimestamp(a);
+    if (diff !== 0) return diff;
+    return (
+      new Date(b?.first_publication_date || 0).getTime() -
+      new Date(a?.first_publication_date || 0).getTime()
+    );
+  }),
+);
 const isPost = computed(() => posts.value.length > 0);
 const isLoading = computed(() => pending.value && !data.value);
 const activeTag = ref("");
