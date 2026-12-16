@@ -609,17 +609,6 @@ import iconSmile from "~/assets/svg/index-page/Vector-4.svg";
 import illustrationDelivery from "~/assets/svg/index-page/Group.svg";
 import illustrationMilk from "~/assets/svg/index-page/Group (1).svg";
 
-useHead({
-  title: "Грузоперевозки Беларусь — Россия рефрижератором | MiTech",
-  meta: [
-    {
-      name: "description",
-      content:
-        "Грузоперевозки между Беларусью и Россией рефрижераторами 20 т: молочная, охлажденная и замороженная продукция. Доставка в Москву за 1,5–2 суток. Расчет онлайн.",
-    },
-  ],
-});
-
 const clients = Object.values(sliderClients);
 const clientImg = (img) => `/${img.replace(/^\.\//, "")}`;
 
@@ -694,7 +683,7 @@ const teamSlides = [
 const safetyCards = [
   {
     tag: "Охлажденные продукты",
-    text: "Рефрижераторы поддерживают заданный температурный режим на всем маршруте.",
+    text: "Рефрижераторы поддерживают температурный режим на всем маршруте.",
     to: "/services/transportation",
     dark: true,
     img: illustrationDelivery,
@@ -768,6 +757,34 @@ const faq = [
     link: { to: "/prices", label: "Оставить заявку" },
   },
 ];
+
+useSeo({
+  title: "Грузоперевозки Беларусь — Россия рефрижератором | MiTech",
+  description:
+    "Грузоперевозки между Беларусью и Россией рефрижераторами 20 т: молочная, охлажденная и замороженная продукция. Доставка в Москву за 1,5–2 суток. Расчет онлайн.",
+  jsonLd: () => [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "MiTech",
+      url: "https://mitech.ooo/",
+      inLanguage: "ru",
+      publisher: { "@id": "https://mitech.ooo/#organization" },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
+    },
+  ],
+});
 
 const rootRef = ref(null);
 let ctx = null;

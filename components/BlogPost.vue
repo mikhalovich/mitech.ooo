@@ -18,11 +18,11 @@
           class="text-sm font-bold leading-[1.4] uppercase tracking-[0.03em] text-content-light"
         >{{ formattedDate }}</span>
       </div>
-      <p
+      <h2
         class="text-base font-bold leading-[1.3] text-content-blog"
       >
         {{ title }}
-      </p>
+      </h2>
       <prismic-rich-text
         class="text-sm leading-[1.4] text-content-muted desktop:tracking-[0.01em] description"
         :field="content"

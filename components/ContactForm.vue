@@ -12,15 +12,24 @@
       class="relative flex flex-col gap-3 desktop:flex-row desktop:items-start desktop:gap-16"
     >
       <div class="text-center desktop:min-w-0 desktop:flex-1 desktop:text-left">
-        <h2 class="text-primary font-bold text-[20px] leading-[normal] tablet:text-[32px] desktop:text-[52px] mb-1 desktop:mb-5">
+        <h2
+          class="text-primary font-bold text-[20px] leading-[normal] tablet:text-[32px] desktop:text-[52px] mb-1 desktop:mb-5"
+        >
           Остались вопросы?
         </h2>
-        <p class="text-sm leading-[normal] tablet:text-base desktop:max-w-[454px] desktop:text-xl font-normal">
-          Опишите задачу — менеджер свяжется с вами в рабочее время: пн–пт, 08:00–20:00
+        <p
+          class="text-sm leading-[normal] tablet:text-base desktop:max-w-[454px] desktop:text-xl font-normal"
+        >
+          Опишите задачу — менеджер свяжется с вами в рабочее время: пн–пт,
+          08:00–20:00
         </p>
       </div>
 
-      <form class="w-full desktop:w-[556px] desktop:shrink-0 flex flex-col gap-3 desktop:gap-4" novalidate @submit.prevent="handleSubmit">
+      <form
+        class="w-full desktop:w-[556px] desktop:shrink-0 flex flex-col gap-3 desktop:gap-4"
+        novalidate
+        @submit.prevent="handleSubmit"
+      >
         <div>
           <div class="relative">
             <input
@@ -30,7 +39,11 @@
               aria-required="true"
               placeholder="Имя"
               aria-label="Имя"
-              :class="[inputClass, 'pr-8 desktop:pr-10', v$.name.$error ? inputErrorClass : inputNormalClass]"
+              :class="[
+                inputClass,
+                'pr-8 desktop:pr-10',
+                v$.name.$error ? inputErrorClass : inputNormalClass,
+              ]"
               @blur="v$.name.$touch"
               @change="v$.name.$touch"
             />
@@ -40,7 +53,10 @@
               >*</span
             >
           </div>
-          <p v-if="v$.name.$error" class="mt-0.5 text-xs desktop:text-sm text-error">
+          <p
+            v-if="v$.name.$error"
+            class="mt-0.5 text-xs desktop:text-sm text-error"
+          >
             {{ v$.name.$errors[0]?.$message }}
           </p>
         </div>
@@ -54,12 +70,18 @@
             inputmode="tel"
             placeholder="Номер телефона"
             aria-label="Номер телефона"
-            :class="[inputClass, v$.phone.$error ? inputErrorClass : inputNormalClass]"
+            :class="[
+              inputClass,
+              v$.phone.$error ? inputErrorClass : inputNormalClass,
+            ]"
             @input="onPhoneInput"
             @blur="v$.phone.$touch"
             @change="v$.phone.$touch"
           />
-          <p v-if="v$.phone.$error" class="mt-0.5 text-xs desktop:text-sm text-error">
+          <p
+            v-if="v$.phone.$error"
+            class="mt-0.5 text-xs desktop:text-sm text-error"
+          >
             {{ v$.phone.$errors[0]?.$message }}
           </p>
         </div>
@@ -73,7 +95,11 @@
               aria-required="true"
               placeholder="E-mail"
               aria-label="E-mail"
-              :class="[inputClass, 'pr-8 desktop:pr-10', v$.email.$error ? inputErrorClass : inputNormalClass]"
+              :class="[
+                inputClass,
+                'pr-8 desktop:pr-10',
+                v$.email.$error ? inputErrorClass : inputNormalClass,
+              ]"
               @blur="v$.email.$touch"
               @change="v$.email.$touch"
             />
@@ -83,7 +109,10 @@
               >*</span
             >
           </div>
-          <p v-if="v$.email.$error" class="mt-0.5 text-xs desktop:text-sm text-error">
+          <p
+            v-if="v$.email.$error"
+            class="mt-0.5 text-xs desktop:text-sm text-error"
+          >
             {{ v$.email.$errors[0]?.$message }}
           </p>
         </div>
@@ -102,20 +131,34 @@
             class="text-xs tablet:text-sm desktop:text-base font-normal"
           >
             <span>
-              Даю согласие на
+              Я даю согласие на обработку моих персональных данных в
+              соответствии с
               <a
-                href="/privacy-policy.pdf"
+                href="/privacy-policy.docx"
                 target="_blank"
                 rel="noopener"
                 class="underline"
                 @click.stop
               >
-                обработку персональных данных
+                Политикой в отношении обработки персональных данных
               </a>
+              и
+              <a
+                href="/personal-data-consent.docx"
+                target="_blank"
+                rel="noopener"
+                class="underline"
+                @click.stop
+              >
+                полным текстом Согласия </a
+              >.
               <span class="text-error ml-0.5" aria-hidden="true">*</span>
             </span>
           </label>
-          <p v-if="v$.checkbox.$error" class="mt-0.5 text-xs desktop:text-sm text-error">
+          <p
+            v-if="v$.checkbox.$error"
+            class="mt-0.5 text-xs desktop:text-sm text-error"
+          >
             {{ v$.checkbox.$errors[0]?.$message }}
           </p>
         </div>
@@ -130,7 +173,7 @@
               : 'bg-primary text-content-main hover:bg-primary-hover active:bg-primary-hover'
           "
         >
-          {{ isLoading ? 'Отправка...' : 'Оставить заявку' }}
+          {{ isLoading ? "Отправка..." : "Оставить заявку" }}
         </button>
       </form>
     </div>
@@ -142,38 +185,34 @@
 </template>
 
 <script setup>
-import { useVuelidate } from '@vuelidate/core';
-import {
-  required,
-  email,
-  helpers
-} from '@vuelidate/validators';
-import { useChallengeV3 } from 'vue-recaptcha';
-import { handlePhoneInput, isValidPhone } from '~/utils/phone';
+import { useVuelidate } from "@vuelidate/core";
+import { required, email, sameAs, helpers } from "@vuelidate/validators";
+import { useChallengeV3 } from "vue-recaptcha";
+import { handlePhoneInput, isValidPhone } from "~/utils/phone";
 
 defineProps({
   // уникальный префикс id, если на странице несколько форм
-  idPrefix: { type: String, default: 'contact-form' }
+  idPrefix: { type: String, default: "contact-form" },
 });
 
 const inputClass =
-  'w-full h-11 px-4 border bg-transparent font-normal text-base tablet:text-sm outline-none transition-colors rounded placeholder:text-content-light desktop:h-[57px] desktop:px-6 desktop:text-lg desktop:rounded-input desktop:placeholder:text-black';
+  "w-full h-11 px-4 border bg-transparent font-normal text-base tablet:text-sm outline-none transition-colors rounded placeholder:text-content-light desktop:h-[57px] desktop:px-6 desktop:text-lg desktop:rounded-input desktop:placeholder:text-black";
 const inputNormalClass =
-  'border-black hover:border-primary/60 focus:border-primary text-black';
-const inputErrorClass = 'border-error text-error-dark';
+  "border-black hover:border-primary/60 focus:border-primary text-black";
+const inputErrorClass = "border-error text-error-dark";
 
 const isAlertShowed = ref(false);
 const isLoading = ref(false);
 const formData = reactive({
-  name: '',
-  email: '',
-  phone: '',
-  checkbox: false
+  name: "",
+  email: "",
+  phone: "",
+  checkbox: false,
 });
 
 // Невидимая reCAPTCHA v3: ключ (runtimeConfig.public.recaptcha.v3SiteKey)
 // передаётся в плагин vue-recaptcha/nuxt, токен получаем перед отправкой
-const { execute: executeRecaptcha } = useChallengeV3('contact_form_submit');
+const { execute: executeRecaptcha } = useChallengeV3("contact_form_submit");
 
 const onPhoneInput = (event) =>
   handlePhoneInput(event, (value) => {
@@ -183,21 +222,21 @@ const onPhoneInput = (event) =>
 const rules = computed(() => {
   return {
     name: {
-      required: helpers.withMessage('Это поле обязательное', required)
+      required: helpers.withMessage("Это поле обязательное", required),
     },
     email: {
-      required: helpers.withMessage('Это поле обязательное', required),
-      email: helpers.withMessage('Неверный формат', email)
+      required: helpers.withMessage("Это поле обязательное", required),
+      email: helpers.withMessage("Неверный формат", email),
     },
     phone: {
-      format: helpers.withMessage('Неверный формат', isValidPhone)
+      format: helpers.withMessage("Неверный формат", isValidPhone),
     },
     checkbox: {
-      required: helpers.withMessage(
-        'Для отправки разрешите обработку персональных данных',
-        required
-      )
-    }
+      sameAs: helpers.withMessage(
+        "Для отправки разрешите обработку персональных данных",
+        sameAs(true),
+      ),
+    },
   };
 });
 
@@ -209,8 +248,8 @@ async function handleSubmit() {
     const body = {
       name: formData.name,
       email: formData.email,
-      message: '',
-      isContact: true
+      message: "",
+      isContact: true,
     };
 
     if (formData.phone) {
@@ -221,18 +260,18 @@ async function handleSubmit() {
     try {
       body.recaptchaToken = await executeRecaptcha();
       await $fetch(
-        'https://hgu39dkq4d.execute-api.eu-north-1.amazonaws.com/default/emailSender',
+        "https://hgu39dkq4d.execute-api.eu-north-1.amazonaws.com/default/emailSender",
         {
-          method: 'POST',
-          body: JSON.stringify(body)
-        }
+          method: "POST",
+          body: JSON.stringify(body),
+        },
       );
       isAlertShowed.value = true;
       Object.assign(formData, {
-        name: '',
-        email: '',
-        phone: '',
-        checkbox: false
+        name: "",
+        email: "",
+        phone: "",
+        checkbox: false,
       });
       v$.value.$reset();
     } catch (error) {
