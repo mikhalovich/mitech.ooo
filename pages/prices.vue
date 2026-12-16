@@ -335,16 +335,27 @@
               />
               <label for="prices-consent" class="text-sm font-medium">
                 <span>
-                  Я согласен на
+                  Я даю согласие на обработку моих персональных данных в
+                  соответствии с
                   <a
-                    href="/privacy-policy.pdf"
+                    href="/privacy-policy.docx"
                     target="_blank"
                     rel="noopener"
                     class="underline"
                     @click.stop
                   >
-                    обработку персональных данных
+                    Политикой в отношении обработки персональных данных
                   </a>
+                  и
+                  <a
+                    href="/personal-data-consent.docx"
+                    target="_blank"
+                    rel="noopener"
+                    class="underline"
+                    @click.stop
+                  >
+                    полным текстом Согласия </a
+                  >.
                   <span class="text-error ml-0.5" aria-hidden="true">*</span>
                 </span>
               </label>
@@ -426,7 +437,7 @@
 
 <script setup>
 import { useVuelidate } from "@vuelidate/core";
-import { required, email, helpers } from "@vuelidate/validators";
+import { required, email, sameAs, helpers } from "@vuelidate/validators";
 import { useChallengeV3 } from "vue-recaptcha";
 import { handlePhoneInput, isValidPhone } from "~/utils/phone";
 
@@ -565,9 +576,9 @@ const rules = computed(() => {
       required: helpers.withMessage("Это поле обязательное", required),
     },
     checkbox: {
-      required: helpers.withMessage(
+      sameAs: helpers.withMessage(
         "Для отправки разрешите обработку персональных данных",
-        required,
+        sameAs(true),
       ),
     },
   };

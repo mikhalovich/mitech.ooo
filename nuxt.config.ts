@@ -19,11 +19,11 @@ export default defineNuxtConfig({
       siteUrl: 'https://mitech.ooo',
       gtm: {
         id: 'GTM-M62Z5K4M',
-        enabled: true,
+        enabled: false,
       },
       robots: {
         UserAgent: '*',
-        Disallow: '/privacy-policy.pdf',
+        Disallow: '/privacy-policy.docx',
         Sitemap: 'https://mitech.ooo/sitemap.xml'
       },
       recaptcha: {

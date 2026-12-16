@@ -3,6 +3,7 @@
     <Header />
     <slot />
     <Footer />
+    <CookieConsent />
   </div>
 </template>
 <script setup>

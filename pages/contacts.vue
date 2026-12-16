@@ -63,15 +63,17 @@
             </p>
             <p>
               <b>Телефон:</b>
-              <a href="tel:+375297827334" class="hover:underline">+375 (29) 782-73-34</a>
+              <a href="tel:+375297827334" class="hover:underline"
+                >+375 (29) 782-73-34</a
+              >
             </p>
             <p>
               <b>Email:</b>
-              <a href="mailto:contact@mitech.ooo" class="hover:underline">contact@mitech.ooo</a>
+              <a href="mailto:contact@mitech.ooo" class="hover:underline"
+                >contact@mitech.ooo</a
+              >
             </p>
-            <p>
-              <b>Режим работы:</b> пн–пт, 08:00–20:00
-            </p>
+            <p><b>Режим работы:</b> пн–пт, 08:00–20:00</p>
             <p>
               <b>Мессенджеры:</b>
               <a
@@ -80,8 +82,8 @@
                 rel="noopener noreferrer"
                 class="underline hover:text-accent-blue"
               >
-                Telegram
-              </a>,
+                Telegram </a
+              >,
               <a
                 href="https://wa.me/375297827334"
                 target="_blank"
@@ -91,9 +93,7 @@
                 WhatsApp
               </a>
             </p>
-            <p>
-              <b>Реквизиты:</b> ООО "ЭмАйТех", УНП 591037980
-            </p>
+            <p><b>Реквизиты:</b> ООО "ЭмАйТех", УНП 591037980</p>
           </address>
         </div>
 
@@ -183,16 +183,27 @@
                 class="text-sm tablet:text-base font-medium"
               >
                 <span>
-                  Я согласен на
+                  Я даю согласие на обработку моих персональных данных в
+                  соответствии с
                   <a
-                    href="/privacy-policy.pdf"
+                    href="/privacy-policy.docx"
                     target="_blank"
                     rel="noopener"
                     class="underline"
                     @click.stop
                   >
-                    обработку персональных данных
+                    Политикой в отношении обработки персональных данных
                   </a>
+                  и
+                  <a
+                    href="/personal-data-consent.docx"
+                    target="_blank"
+                    rel="noopener"
+                    class="underline"
+                    @click.stop
+                  >
+                    полным текстом Согласия </a
+                  >.
                   <span class="text-error ml-0.5" aria-hidden="true">*</span>
                 </span>
               </label>
@@ -213,7 +224,7 @@
                     : 'bg-primary hover:bg-primary-hover active:bg-primary-hover'
               "
             >
-              {{ isLoading ? 'Отправка...' : 'Отправить' }}
+              {{ isLoading ? "Отправка..." : "Отправить" }}
             </button>
           </div>
         </form>
@@ -227,98 +238,99 @@
 </template>
 
 <script setup>
-import { useVuelidate } from '@vuelidate/core';
+import { useVuelidate } from "@vuelidate/core";
 import {
   required,
   email,
   maxLength,
-  helpers
-} from '@vuelidate/validators';
-import { useChallengeV3 } from 'vue-recaptcha';
-import { handlePhoneInput, isValidPhone } from '~/utils/phone';
+  sameAs,
+  helpers,
+} from "@vuelidate/validators";
+import { useChallengeV3 } from "vue-recaptcha";
+import { handlePhoneInput, isValidPhone } from "~/utils/phone";
 
 useSeo({
-  title: 'Контакты MiTech в Гродно: телефон, адрес, e-mail, мессенджеры',
+  title: "Контакты MiTech в Гродно: телефон, адрес, e-mail, мессенджеры",
   description:
-    'Контакты MiTech: г. Гродно, ул. Гаспадарчая, 23/4-1, оф. 205. Тел. +375 (29) 782-73-34, contact@mitech.ooo, Telegram, WhatsApp. Пн–Пт 08:00–20:00.',
+    "Контакты MiTech: г. Гродно, ул. Гаспадарчая, 23/4-1, оф. 205. Тел. +375 (29) 782-73-34, contact@mitech.ooo, Telegram, WhatsApp. Пн–Пт 08:00–20:00.",
   jsonLd: [
     {
-      '@context': 'https://schema.org',
-      '@type': 'ContactPage',
-      name: 'Контакты MiTech',
-      url: 'https://mitech.ooo/contacts',
-      mainEntity: { '@id': 'https://mitech.ooo/#organization' }
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      name: "Контакты MiTech",
+      url: "https://mitech.ooo/contacts",
+      mainEntity: { "@id": "https://mitech.ooo/#organization" },
     },
     breadcrumbJsonLd([
-      { name: 'Главная', path: '/' },
-      { name: 'Контакты', path: '/contacts' }
-    ])
-  ]
+      { name: "Главная", path: "/" },
+      { name: "Контакты", path: "/contacts" },
+    ]),
+  ],
 });
 
 // Классы на токенах tailwind.config.js (макет design.fig: «Контакты»)
 const cardClass =
-  'rounded-card border border-border-light bg-bg-main shadow-sm overflow-hidden';
+  "rounded-card border border-border-light bg-bg-main shadow-sm overflow-hidden";
 const cardHeadClass =
-  'flex items-center gap-4 p-4 desktop:p-6 border-b border-border-light';
-const cardBodyClass = 'flex flex-col gap-2 p-4 desktop:p-6';
+  "flex items-center gap-4 p-4 desktop:p-6 border-b border-border-light";
+const cardBodyClass = "flex flex-col gap-2 p-4 desktop:p-6";
 const iconBoxClass =
-  'flex h-9 w-9 shrink-0 items-center justify-center rounded-input bg-bg-main shadow-md';
-const cardTitleClass = 'text-base tablet:text-xl desktop:text-2xl font-bold';
-const labelClass = 'text-base font-bold';
+  "flex h-9 w-9 shrink-0 items-center justify-center rounded-input bg-bg-main shadow-md";
+const cardTitleClass = "text-base tablet:text-xl desktop:text-2xl font-bold";
+const labelClass = "text-base font-bold";
 const inputWrapClass =
-  'flex items-center gap-2 h-11 px-4 rounded-input border bg-bg-subtle transition-colors focus-within:border-primary';
+  "flex items-center gap-2 h-11 px-4 rounded-input border bg-bg-subtle transition-colors focus-within:border-primary";
 const inputClass =
-  'w-full min-w-0 bg-transparent text-base tablet:text-sm font-medium text-content-main outline-none placeholder:text-content-light';
-const errorClass = 'text-sm text-error';
+  "w-full min-w-0 bg-transparent text-base tablet:text-sm font-medium text-content-main outline-none placeholder:text-content-light";
+const errorClass = "text-sm text-error";
 
 const fields = [
   {
-    key: 'name',
-    label: 'ФИО',
-    placeholder: 'Введите ФИО',
-    type: 'text',
-    required: true
+    key: "name",
+    label: "ФИО",
+    placeholder: "Введите ФИО",
+    type: "text",
+    required: true,
   },
   {
-    key: 'phone',
-    label: 'Телефон',
-    placeholder: 'Введите телефон',
-    type: 'tel',
-    autocomplete: 'tel',
-    inputmode: 'tel'
+    key: "phone",
+    label: "Телефон",
+    placeholder: "Введите телефон",
+    type: "tel",
+    autocomplete: "tel",
+    inputmode: "tel",
   },
   {
-    key: 'email',
-    label: 'Email',
-    placeholder: 'Введите почту',
-    type: 'text',
-    required: true
+    key: "email",
+    label: "Email",
+    placeholder: "Введите почту",
+    type: "text",
+    required: true,
   },
   {
-    key: 'city',
-    label: 'Город',
-    placeholder: 'Введите ваш город',
-    type: 'text'
-  }
+    key: "city",
+    label: "Город",
+    placeholder: "Введите ваш город",
+    type: "text",
+  },
 ];
 
 const isAlertShowed = ref(false);
 const isLoading = ref(false);
 
 const initialData = () => ({
-  name: '',
-  phone: '',
-  email: '',
-  city: '',
-  message: '',
-  checkbox: false
+  name: "",
+  phone: "",
+  email: "",
+  city: "",
+  message: "",
+  checkbox: false,
 });
 
 const formData = reactive(initialData());
 
 // Невидимая reCAPTCHA v3, токен получаем перед отправкой (как в ContactForm.vue)
-const { execute: executeRecaptcha } = useChallengeV3('contacts_form_submit');
+const { execute: executeRecaptcha } = useChallengeV3("contacts_form_submit");
 
 const onPhoneInput = (event) =>
   handlePhoneInput(event, (value) => {
@@ -327,32 +339,32 @@ const onPhoneInput = (event) =>
 
 const rules = computed(() => ({
   name: {
-    required: helpers.withMessage('Это поле обязательное', required)
+    required: helpers.withMessage("Это поле обязательное", required),
   },
   phone: {
-    format: helpers.withMessage('Неверный формат', isValidPhone)
+    format: helpers.withMessage("Неверный формат", isValidPhone),
   },
   email: {
-    required: helpers.withMessage('Это поле обязательное', required),
-    email: helpers.withMessage('e-mail введён некорректно', email)
+    required: helpers.withMessage("Это поле обязательное", required),
+    email: helpers.withMessage("e-mail введён некорректно", email),
   },
   city: {},
   message: {
     maxLength: helpers.withMessage(
-      'Сообщение не должно быть длиннее пятисот символов',
-      maxLength(500)
-    )
+      "Сообщение не должно быть длиннее пятисот символов",
+      maxLength(500),
+    ),
   },
   checkbox: {
-    required: helpers.withMessage(
-      'Для отправки разрешите обработку персональных данных',
-      required
-    )
-  }
+    sameAs: helpers.withMessage(
+      "Для отправки разрешите обработку персональных данных",
+      sameAs(true),
+    ),
+  },
 }));
 
 const isButtonDisabled = computed(() => {
-  const emailPattern = new RegExp('^.+@.+\\..+$');
+  const emailPattern = new RegExp("^.+@.+\\..+$");
   return !(
     formData.name &&
     emailPattern.test(formData.email) &&
@@ -364,8 +376,8 @@ const v$ = useVuelidate(rules, formData);
 
 const errorBorder = (key) =>
   v$.value[key]?.$error
-    ? 'border-error'
-    : 'border-border-light hover:border-primary/60';
+    ? "border-error"
+    : "border-border-light hover:border-primary/60";
 
 async function submitForm() {
   if (isLoading.value) return;
@@ -374,7 +386,7 @@ async function submitForm() {
       name: formData.name,
       email: formData.email,
       message: formData.message,
-      isContact: true
+      isContact: true,
     };
 
     if (formData.city) {
@@ -388,11 +400,11 @@ async function submitForm() {
     try {
       body.recaptchaToken = await executeRecaptcha();
       await $fetch(
-        'https://hgu39dkq4d.execute-api.eu-north-1.amazonaws.com/default/emailSender',
+        "https://hgu39dkq4d.execute-api.eu-north-1.amazonaws.com/default/emailSender",
         {
-          method: 'POST',
-          body: JSON.stringify(body)
-        }
+          method: "POST",
+          body: JSON.stringify(body),
+        },
       );
       isAlertShowed.value = true;
       Object.assign(formData, initialData());
